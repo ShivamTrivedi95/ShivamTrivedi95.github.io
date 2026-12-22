@@ -1,0 +1,134 @@
+export const EMAIL = 'shivtrivedi197@gmail.com'
+export const GITHUB = 'https://github.com/ShivamTrivedi95'
+export const LINKEDIN = 'https://www.linkedin.com/in/shivam-trivedi-83b21614b'
+
+const live = (name: string) => `https://shivamtrivedi95.github.io/${name}/`
+
+export const PROJECTS = {
+  daymark: {
+    // Each line reads on from the headline.
+    rest: 'Drag an event onto another and watch the day make room.',
+    name: 'Daymark',
+    line: 'A calendar that feels instant.',
+    about:
+      'Bring your calendar from Google, Outlook or Apple and take it out again. No account and no server. Everything stays in your browser.',
+    facts: [
+      'Repeating events keep their time when the clocks change',
+      'Every theme colour is generated, then checked for contrast',
+      '60 fps while scrolling a week of 300 events',
+    ],
+    live: live('daymark'),
+    code: `${GITHUB}/daymark`,
+  },
+  tideline: {
+    rest: 'Scroll up in the log and it holds still while you read.',
+    name: 'Tideline',
+    line: 'Ten thousand logs a second, and you can still read them.',
+    about:
+      'A live log console, in English and Arabic. Scroll up and the list freezes on the rows you were reading, while the stream carries on behind it.',
+    facts: [
+      'Holds 500,000 events in memory at 60 fps',
+      'Parsing, filtering and sorting run in a worker',
+      'One key switches the whole layout to right-to-left',
+    ],
+    live: live('tideline'),
+    code: `${GITHUB}/tideline`,
+  },
+  fieldnotes: {
+    rest: 'Tap a word you wouldn’t want to leak.',
+    name: 'Fieldnotes',
+    line: 'Share the lesson, not the secret.',
+    about:
+      'A keyboard-first journal for the bugs you fix. It turns each one into a lesson you can post, and blacks out your private words before anything leaves the page.',
+    facts: [
+      'Works entirely from the keyboard',
+      'Checked at 18 screen sizes, from 320 px to 4K',
+      'Typing saves as you go, and deleting can be undone',
+    ],
+    live: live('fieldnotes'),
+    code: `${GITHUB}/fieldnotes`,
+  },
+}
+export type Project = (typeof PROJECTS)[keyof typeof PROJECTS]
+
+export const RESUME = './Shivam_Trivedi_Resume.pdf'
+
+export const SUMMARY =
+  'More than eight years of building production web, mobile and browser software with React, TypeScript and React Native. Strongest in design systems, data-heavy screens, server state, internationalization, accessibility and performance.'
+
+export type Job = { when: string; where: string; role: string; what: [name: string, text: string][] }
+export const JOBS: Job[] = [
+  {
+    when: 'May 2024 to present',
+    where: 'Resolvr',
+    role: 'Technical specialist, frontend',
+    what: [
+      ['Ownership', 'I own frontend work across web, mobile and the browser, together with product, backend and QA.'],
+      [
+        'Architecture',
+        'Set the standards for modules, a single HTTP layer, TanStack Query key factories, scoped cache invalidation, optimistic updates and route-level code splitting.',
+      ],
+      [
+        'Design system',
+        'Drove the move to shared tokens, dark mode and consistent layouts, and to translated text, with automated checks that block hardcoded strings.',
+      ],
+      ['Quality', 'Unit, accessibility, screenshot and smoke tests with Vitest, Playwright and axe-core.'],
+    ],
+  },
+  {
+    when: 'Dec 2023 to May 2024',
+    where: 'ArcelorMittal Nippon Steel India',
+    role: 'Full-stack developer, Surat',
+    what: [['Internal applications', 'Built screens and APIs for plant and business workflows, with React and Django REST Framework.']],
+  },
+  {
+    when: 'Aug 2022 to Dec 2023',
+    where: 'Marine Electricals',
+    role: 'Software engineer, Ahmedabad and Mumbai',
+    what: [
+      [
+        'Ship management system',
+        'Built the frontend from scratch: propulsion, engine, power and ballast. Resizable dashboards with React Flow and live SVG diagrams over WebSocket, delivered as a PWA.',
+      ],
+      ['Document library', 'A portal for manuals, drawings, contracts and video tutorials, with a custom theme, dark mode and role-based access.'],
+    ],
+  },
+  {
+    when: 'Aug 2021 to Aug 2022',
+    where: 'Nstack Softech',
+    role: 'Software engineer, remote',
+    what: [
+      ['Media and events website', 'Moved it from Drupal to Next.js in a team of two, with custom components and a CMS integration.'],
+      ['Online store', 'Login, signup and checkout, with Razorpay payments. Team of ten.'],
+      ['HR assessment platform', 'Admin dashboard, attendance, surveys and reports, with role-based access. Team of four.'],
+      ['Healthcare', 'A hospital and age-care management system, and a doctor and patient platform with chat, report sharing and video calls.'],
+      ['Music streaming', 'A custom audio player library for a streaming app.'],
+    ],
+  },
+  {
+    when: 'Jun 2018 to Jul 2021',
+    where: 'Freelance',
+    role: 'Web developer, Rajkot',
+    what: [
+      ['Inventory portal', 'A tool for online marketplace sellers, from nothing to deployment, with Stripe subscriptions and permission-based pages. Cut the bundle by replacing heavy dependencies.'],
+      ['Stock trading platform', 'Order placement, watchlists and a real-time dashboard, with WebSocket and AG Grid.'],
+      ['Marketplaces and analytics', 'Frontends for a car marketplace, a B2B marketplace and a social media analytics portal.'],
+    ],
+  },
+]
+
+export const EDUCATION = [
+  ['Master of Engineering, Computer Engineering', 'V.V.P. Engineering College, Rajkot', 'CPI 8.88 of 10'],
+  ['Bachelor of Engineering, Computer Engineering', 'Atmiya Institute of Technology and Science, Rajkot', 'CPI 7.78 of 10'],
+]
+
+export const TOOLS = [
+  ['Languages', 'TypeScript, JavaScript, HTML, CSS'],
+  ['Frameworks', 'React 18 and 19, React Native, Expo, Next.js, React Router, React Compiler'],
+  ['State and data', 'TanStack Query, Redux Toolkit, Redux Saga, Zustand, React Hook Form, Zod, WebSocket'],
+  ['Interface', 'Tailwind CSS, React Aria, Radix UI, Headless UI, PrimeReact, Material UI, Chakra UI, Motion, design tokens'],
+  ['Charts and editors', 'React Flow, ELK.js, Recharts, TanStack Table and Virtual, AG Grid, Tiptap, dnd-kit'],
+  ['Mobile', 'Expo SDK, EAS Build, secure storage, biometrics, right-to-left layouts, MMKV'],
+  ['Quality', 'Vitest, Playwright, axe-core, ESLint, WCAG, web performance'],
+  ['Backend', 'Node.js, Django REST Framework, Stripe, Razorpay, OAuth'],
+]

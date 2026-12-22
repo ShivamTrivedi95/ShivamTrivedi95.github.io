@@ -1,0 +1,55 @@
+# shivamtrivedi95.github.io
+
+**Software you can feel.** My portfolio: three open-source products you can use on the page, an interface material I'm trying out, and my resume.
+
+## Afterlight, the material
+
+Glass bends the light behind it. Afterlight keeps the light you give it. How much light a piece holds tells you what it is: the button that matters is lit, a switch that's on is lit, a slider fills with light. Press anything and light enters where you touched it, spreads, and takes a moment to leave.
+
+```html
+<button class="light button">At rest</button>
+<button class="light button" data-lit>The one that matters</button>
+<button class="light switch" role="switch" aria-checked="true"><i></i></button>
+<div class="light quiet">A surface that only catches light at its edge</div>
+```
+
+- **The looks are all CSS,** in `src/afterlight.css`. State comes from the attributes assistive technology already reads, such as `aria-checked`.
+- **The script only says where things are:** the pointer, the press, and the nearest lit neighbour inside a `data-room`. See `src/lib/afterlight.ts`.
+- **Components:** button, switch, slider, choices, text field, hold to confirm and surfaces. See `src/ui/kit.tsx`.
+
+## The rest
+
+- **One motion language.** Things settle without overshooting. Only the line at the top may swing, because it's the only thing under tension. It's a plucked string: the shape you let go of is split into 8 sine waves that swing at their own speeds. See `src/lib/motion.ts`.
+- **Small working versions, not screenshots.** The calendar uses the same overlap layout as [Daymark](https://github.com/ShivamTrivedi95/daymark). The log holds still while you read, like [Tideline](https://github.com/ShivamTrivedi95/tideline). The sentence hides words like [Fieldnotes](https://github.com/ShivamTrivedi95/fieldnotes), including in what you copy.
+- **The resume is a real PDF** you can download. Printing the page also gives one, as plain text in reading order.
+- **It reads without JavaScript.** The build renders the page to HTML first.
+
+## Measured
+
+Chrome, 1440 × 900, production build.
+
+| | Normal CPU | CPU slowed 4× |
+|---|---|---|
+| Line swinging | 60 fps | 60 fps |
+| Dragging a slider | 60 fps | 55 fps |
+| Log streaming | 60 fps | 56 fps |
+| Scrolling the page | 59 fps | 54 fps |
+
+- **JavaScript:** 117 KB gzipped, plus 6 KB of CSS.
+- **Accessibility:** axe finds no problems in light or dark. Everything works by keyboard, calendar events included. With reduced motion on, nothing swings and the log starts paused.
+- **Layout:** nothing spills sideways at 8 widths from 320 px to 3840 px. Tested in desktop Chrome, not on real phones yet.
+
+## Run it
+
+```
+npm install
+npm run dev
+npm run build && npm run test:e2e
+node tests/perf.mjs    # needs `npm run preview -- --port 4321` running
+```
+
+React 19, TypeScript, Vite, Motion and Mona Sans.
+
+## License
+
+MIT

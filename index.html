@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Shivam Trivedi, frontend engineer</title>
+    <meta name="description" content="I build software you can feel. Use Daymark, Tideline and Fieldnotes on the page, try an interface material that holds light, and read my resume." />
+    <link rel="canonical" href="https://shivamtrivedi95.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shivam Trivedi. Software you can feel." />
+    <meta property="og:description" content="Three products you can use on the page, and an interface material that holds light." />
+    <meta property="og:url" content="https://shivamtrivedi95.github.io/" />
+    <meta property="og:image" content="https://shivamtrivedi95.github.io/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Shivam Trivedi","jobTitle":"Frontend Engineer","worksFor":{"@type":"Organization","name":"Resolvr"},"url":"https://shivamtrivedi95.github.io/","sameAs":["https://github.com/ShivamTrivedi95","https://www.linkedin.com/in/shivam-trivedi-83b21614b"]}
+    </script>
+    <script>
+      // Before first paint, so the wrong theme never flashes.
+      try { var t = localStorage.theme } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

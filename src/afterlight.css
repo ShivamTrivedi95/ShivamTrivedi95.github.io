@@ -1,0 +1,353 @@
+/*
+  Afterlight: a material that holds light.
+
+  Glass bends the light behind it. This keeps the light you give it, so how much light a piece holds
+  tells you what it is and what it is doing. Add class="light" to anything:
+
+    <button class="light">              a piece at rest
+    <button class="light" data-lit>     the one that matters
+    <button class="light" role="switch" aria-checked="true">   on
+    <div class="light quiet">           a surface: catches light at its edge, never fills
+
+  Press one and light enters where you touched it, spreads through, and leaves slowly when you let go.
+  Pieces inside the same [data-room] are lit by whichever neighbour is on.
+  The script in lib/afterlight.ts only says where things are. Everything you see is painted here.
+*/
+
+@property --held {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --spread {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: -80px;
+}
+/* Where light last entered. */
+@property --x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+/* The pointer, as a lamp passing over. */
+@property --lamp-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lamp-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --lamp {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+/* The nearest lit neighbour. */
+@property --near-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --near-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --near {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --glow: 255 240 220;
+  --on-light: #17130d;
+  --body-top: #202126;
+  --body-end: #17181b;
+  --rim: 255 255 255;
+  --rim-rest: 0.09;
+  --rim-lamp: 0.55;
+  --cast: 255 226 190;
+  --cast-strength: 0.2;
+}
+[data-theme='light'] {
+  --glow: 255 252 246;
+  --body-top: #e3e4e9;
+  --body-end: #dadbe1;
+  --rim: 20 22 32;
+  --rim-rest: 0.1;
+  --rim-lamp: 0.16;
+  --cast: 226 150 60;
+  --cast-strength: 0.42;
+}
+
+.light {
+  --full: 340px;
+  position: relative;
+  background:
+    radial-gradient(circle at var(--x) var(--y), rgb(var(--glow) / var(--held)) var(--spread), transparent calc(var(--spread) + 80px)),
+    radial-gradient(circle at var(--near-x) var(--near-y), rgb(var(--glow) / calc(var(--near) * 0.2)), transparent 190px),
+    linear-gradient(var(--body-top), var(--body-end));
+  box-shadow:
+    0 0 calc(var(--held) * 34px) rgb(var(--cast) / calc(var(--held) * var(--cast-strength))),
+    0 1px 2px rgb(0 0 0 / 0.18);
+  /* Light goes out slowly. The spread waits until it has. */
+  transition:
+    --held 0.9s cubic-bezier(0.3, 0, 0.4, 1),
+    --spread 0s 0.9s,
+    --near 0.5s,
+    color 0.3s;
+}
+/* The rim catches the lamp, and a little of the neighbour. */
+.light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  --lamp: inherit;
+  --lamp-x: inherit;
+  --lamp-y: inherit;
+  --near: inherit;
+  --near-x: inherit;
+  --near-y: inherit;
+  background:
+    radial-gradient(circle at var(--lamp-x) var(--lamp-y), rgb(var(--rim) / calc(var(--lamp) * var(--rim-lamp))), transparent 170px),
+    radial-gradient(circle at var(--near-x) var(--near-y), rgb(var(--glow) / calc(var(--near) * 0.8)), transparent 150px),
+    linear-gradient(rgb(var(--rim) / calc(var(--rim-rest) * 1.5)), rgb(var(--rim) / var(--rim-rest)));
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Full of light */
+.light:is([data-lit], [aria-checked='true'], [aria-pressed='true']),
+label.light:has(input:checked) {
+  --held: 1;
+  --spread: var(--full);
+  color: var(--on-light);
+  transition:
+    --held 0.18s,
+    --spread 0.55s cubic-bezier(0.25, 0.6, 0.3, 1),
+    --near 0.5s,
+    color 0.12s;
+}
+/* A touch: some light, there and then */
+.light:not(.quiet, [data-lit], [aria-checked='true'], [aria-pressed='true'], :has(input:checked)):active {
+  --held: 0.42;
+  --spread: 26px;
+  transition:
+    --held 0.08s,
+    --spread 0.3s ease-out;
+}
+.light[data-lit]:active {
+  --held: 0.82;
+}
+@media (hover: hover) {
+  .light:not(.quiet, [data-lit], [aria-checked='true'], [aria-pressed='true'], :has(input:checked)):hover:not(:active) {
+    --body-top: #2a2b31;
+    --body-end: #1f2024;
+  }
+  [data-theme='light'] .light:not(.quiet, [data-lit], [aria-checked='true'], [aria-pressed='true'], :has(input:checked)):hover:not(:active) {
+    --body-top: #ecedf1;
+    --body-end: #e2e3e8;
+  }
+}
+/* Surfaces hold their edge light only */
+.light.quiet {
+  background: var(--panel);
+}
+
+/* Components */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 520;
+  white-space: nowrap;
+}
+
+.switch {
+  flex: none;
+  width: 52px;
+  height: 31px;
+  padding: 0;
+  border-radius: 16px;
+}
+.switch i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #8b8e98;
+  transition:
+    transform 0.34s cubic-bezier(0.3, 0.9, 0.3, 1),
+    background-color 0.2s;
+}
+.switch[aria-checked='true'] i {
+  transform: translateX(21px);
+  background: #1b1a18;
+}
+.switch.small {
+  width: 36px;
+  height: 22px;
+}
+.switch.small i {
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+}
+.switch.small[aria-checked='true'] i {
+  transform: translateX(14px);
+}
+
+.choices {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.choices label {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding-inline: 14px;
+  border-radius: 11px;
+  font-size: 0.875rem;
+  font-weight: 520;
+  cursor: pointer;
+}
+.choices label:not(:has(input:checked)) {
+  box-shadow: none;
+  --body-top: transparent;
+  --body-end: transparent;
+}
+.choices label:not(:has(input:checked))::before {
+  opacity: 0;
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* A slider fills with light, brightest where you are holding it. */
+.slider {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.slider.light {
+  background:
+    linear-gradient(to right, rgb(var(--glow) / 0.16), rgb(var(--glow)) var(--value), transparent calc(var(--value) + 0.5px)),
+    linear-gradient(var(--body-top), var(--body-end));
+  box-shadow: 0 0 calc(var(--level) * 34px) rgb(var(--cast) / calc(var(--level) * var(--cast-strength)));
+}
+[data-theme='light'] .slider.light {
+  background:
+    linear-gradient(to right, rgb(var(--glow) / 0.5), rgb(var(--glow)) var(--value), transparent calc(var(--value) + 0.5px)),
+    linear-gradient(#cfd0d8, #c6c7d0);
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 44px;
+  background: linear-gradient(#17130d99 0 0) center / 3px 18px no-repeat;
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(#17130d99 0 0) center / 3px 18px no-repeat;
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 12px;
+  font-size: max(16px, 0.9375rem);
+}
+.field::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+/* Light gathers where you are about to write. */
+.field.light:focus {
+  --x: 0%;
+  --y: 100%;
+  --held: 0.16;
+  --spread: 60px;
+  transition:
+    --held 0.25s,
+    --spread 0.5s ease-out;
+}
+
+/* Hold it and it charges. Let go early and the light drains. */
+.hold[data-charging] {
+  --held: 1 !important;
+  --spread: var(--full) !important;
+  color: var(--on-light);
+  transition:
+    --held 0.35s,
+    --spread 0.9s linear,
+    color 0.2s 0.35s !important;
+}
+.hold {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .light:is([data-lit], [aria-checked='true'], [aria-pressed='true']) {
+    transition: --held 0.15s;
+  }
+  .switch i {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .light {
+    border: 1px solid ButtonText;
+  }
+  .light:is([data-lit], [aria-checked='true'], [aria-pressed='true']),
+  label.light:has(input:checked) {
+    border-width: 3px;
+  }
+}

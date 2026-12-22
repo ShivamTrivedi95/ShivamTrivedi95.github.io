@@ -1,0 +1,52 @@
+/* On paper the page is a resume and nothing else */
+.resume {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  html {
+    font-size: 10pt;
+    background: #fff;
+    color: #000;
+  }
+  .screen {
+    display: none;
+  }
+  .resume {
+    display: block;
+    line-height: 1.4;
+  }
+  .resume h1 {
+    font-size: 22pt;
+  }
+  .resume h2 {
+    margin-block: 14pt 5pt;
+    padding-block-end: 3pt;
+    border-block-end: 0.75pt solid #000;
+    font-size: 12pt;
+    letter-spacing: 0;
+  }
+  .resume h3 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.500pt;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .resume h3 span {
+    font-weight: 400;
+  }
+  .resume section {
+    margin-block-end: 7pt;
+    break-inside: avoid;
+  }
+  .resume li {
+    padding-inline-start: 1em;
+    text-indent: -0.7em;
+  }
+  .resume li::before {
+    content: '• ';
+  }
+}
