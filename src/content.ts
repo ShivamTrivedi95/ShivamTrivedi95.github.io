@@ -1,5 +1,6 @@
 export const EMAIL = 'shivtrivedi197@gmail.com'
 export const GITHUB = 'https://github.com/ShivamTrivedi95'
+export const AFTERLIGHT = './afterlight/'
 export const LINKEDIN = 'https://www.linkedin.com/in/shivam-trivedi-83b21614b'
 
 const live = (name: string) => `https://shivamtrivedi95.github.io/${name}/`

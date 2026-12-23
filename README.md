@@ -19,6 +19,18 @@ Glass bends the light behind it. Afterlight keeps the light you give it. How muc
 - **The script only says where things are:** the pointer, the press, and the nearest lit neighbour inside a `data-room`. See `src/lib/afterlight.ts`.
 - **Components:** button, switch, slider, choices, text field, hold to confirm and surfaces. See `src/ui/kit.tsx`.
 
+### On native HTML
+
+[/afterlight/](https://shivamtrivedi95.github.io/afterlight/) is a page where you can use fifteen native elements made of the same material: button, link, text input, textarea, select, checkbox, radio, switch, range, progress, meter, disclosure, dialog, popover and form.
+
+- **One file.** `public/afterlight/afterlight.css` is what the page uses and what you download. 5.0 KB gzipped, with a limit of 5.5 KB. The build fails above it.
+- **No JavaScript needed.** `afterlight.js` (0.6 KB) only adds the light that follows the pointer.
+- **It is separate from `src/afterlight.css`,** which this site's React components use. The two share an idea, not code yet.
+- **Versions** live in `afterlight/CHANGELOG.md`. The page's version history is made from it, and the build fails if the CSS or script names a different version.
+- **The HTML you copy is the demo itself.** `scripts/afterlight.ts` prints each demo's markup under it, so the two can't differ.
+
+To release a version: add it to the top of the changelog, change the number in the first lines of both files, and build.
+
 ## The rest
 
 - **One motion language.** Things settle without overshooting. Only the line at the top may swing, because it's the only thing under tension. It's a plucked string: the shape you let go of is split into 8 sine waves that swing at their own speeds. See `src/lib/motion.ts`.
@@ -40,7 +52,7 @@ Chrome, 1440 × 900, production build.
 
 - **JavaScript:** 117 KB gzipped, plus 6 KB of CSS.
 - **Accessibility:** axe finds no problems in light or dark. Everything works by keyboard, calendar events included. With reduced motion on, nothing swings and the log starts paused.
-- **Layout:** nothing spills sideways at 8 widths from 320 px to 3840 px. Tested in desktop Chrome, not on real phones yet.
+- **Layout:** nothing spills sideways at 8 widths from 320 px to 3840 px. Tested in desktop Chrome, not on real phones yet. The Afterlight page is also tested in Edge.
 
 ## Built with AI
 
@@ -48,7 +60,7 @@ Chrome, 1440 × 900, production build.
 
 I use AI extensively, and I'm responsible for everything here. I decide what to build, review the code, check the architecture and what the tests cover, then use it myself, because passing tests don't tell you how something feels.
 
-To check it yourself: `npm run test:e2e` runs 35 browser tests, including accessibility and eight screen widths.
+To check it yourself: `npm run test:e2e` runs 54 browser tests, including accessibility and eight screen widths.
 
 ## Run it
 

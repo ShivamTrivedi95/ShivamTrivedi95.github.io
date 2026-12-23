@@ -1,0 +1,721 @@
+/*
+  Afterlight 0.1.0, MIT licence
+  https://shivamtrivedi95.github.io/afterlight/
+
+  Put class="afterlight" on a parent and write plain HTML inside it. How much light a piece holds
+  shows its state, and the state comes from the element itself: checked, open, valid, focused.
+  Add data-lit to the one button that matters most.
+
+  Load it after your reset. It follows the color-scheme of your page. Change a --al colour on
+  .afterlight to make it yours.
+*/
+
+/* Registered so that light can fade. */
+@property --al-held {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --al-spread {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: -80px;
+}
+/* Where light enters. The optional script sets these on press. */
+@property --al-x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+@property --al-y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+/* The pointer, on the piece it is over, and how much of its light has arrived. */
+@property --al-near {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --al-pointer-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --al-pointer-y {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+/* The body and the rim, so that hovering and errors fade in too. */
+@property --al-top {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --al-end {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --al-rim {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+:where(:root) {
+  color-scheme: light dark;
+}
+
+:where(.afterlight) {
+  --al-glow: light-dark(#fffcf6, #fff0dc);
+  --al-cast: light-dark(rgb(226 150 60 / 0.45), rgb(255 226 190 / 0.24));
+  --al-ink: light-dark(#101114, #f4f5f7);
+  --al-soft: light-dark(#545862, #a0a4ad);
+  --al-on: #17130d;
+  --al-panel: light-dark(#fafafb, #131418);
+  --al-line: light-dark(rgb(20 22 32 / 0.12), rgb(255 255 255 / 0.11));
+  --al-lamp: light-dark(rgb(20 22 32 / 0.2), rgb(255 255 255 / 0.55));
+  --al-edge: light-dark(#7d7f88, #70727c);
+  --al-focus: light-dark(#a85a00, #ffd9a8);
+  --al-wrong: light-dark(#bd1f3f, #ff7d93);
+  --al-warm: #ffb347;
+  /* One way of moving: a spring that settles and never bounces. */
+  --al-settle: linear(0, 0.17, 0.44, 0.66, 0.8, 0.89, 0.94, 0.97, 0.98, 0.99, 1, 1, 1);
+  --al-spring: 0.5s var(--al-settle);
+  /* Which way is back, for the parts CSS can't yet mirror by itself. */
+  --al-back: left;
+  --al-fill: 0 0 0 100vw;
+  --al-dir: 1;
+
+  &:dir(rtl) {
+    --al-back: right;
+    --al-fill: 0 100vw 0 0;
+    --al-dir: -1;
+  }
+
+  /* The material: held light, then the body, then a rim that catches the pointer. */
+  button,
+  input:where(:not([type='range'], [type='color'], [type='file'], [type='image'], [type='submit'], [type='reset'], [type='button'])),
+  select,
+  textarea,
+  details,
+  dialog,
+  [popover] {
+    --al-top: var(--al-panel);
+    --al-end: var(--al-panel);
+    --al-rim: var(--al-line);
+    border: 1px solid transparent;
+    color: var(--al-ink);
+    background:
+      radial-gradient(
+          circle at var(--al-x) var(--al-y),
+          color-mix(in srgb, var(--al-glow) calc(var(--al-held) * 100%), transparent) var(--al-spread),
+          transparent calc(var(--al-spread) + 80px)
+        )
+        border-box,
+      linear-gradient(var(--al-top), var(--al-end)) padding-box,
+      radial-gradient(circle 170px at var(--al-pointer-x) var(--al-pointer-y), color-mix(in srgb, var(--al-lamp) calc(var(--al-near) * 100%), transparent), transparent) border-box,
+      linear-gradient(var(--al-rim), var(--al-rim)) border-box;
+    box-shadow: 0 0 calc(var(--al-held) * 34px) color-mix(in srgb, var(--al-cast) calc(var(--al-held) * 100%), transparent);
+    /* Light goes out slowly. The spread waits until it has. */
+    transition:
+      --al-held var(--al-fade, 0.9s) cubic-bezier(0.3, 0, 0.4, 1),
+      --al-spread var(--al-fill-in, 0s 0.9s),
+      --al-near 0.4s,
+      --al-top 0.25s,
+      --al-end 0.25s,
+      --al-rim 0.25s,
+      color 0.2s,
+      scale var(--al-spring);
+  }
+
+  /* Full of light. An opener stays lit while the popover after it is open. */
+  button:is([data-lit], :has(+ :popover-open)),
+  form:has(:required):valid [type='submit'],
+  :is([type='checkbox'], [type='radio']):checked,
+  [type='checkbox']:indeterminate {
+    --al-held: 1;
+    --al-spread: var(--al-full, 340px);
+    color: var(--al-on);
+    --al-fade: 0.18s;
+    --al-fill-in: 0.55s cubic-bezier(0.25, 0.6, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--al-focus);
+    outline-offset: 3px;
+  }
+  :is(button, input, select, textarea, summary):focus-visible {
+    box-shadow: 0 0 30px 6px var(--al-cast);
+  }
+  [hidden] {
+    display: none;
+  }
+  :disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Button */
+  button {
+    --al-top: light-dark(#e3e4e9, #202126);
+    --al-end: light-dark(#dadbe1, #17181b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.75rem;
+    font: inherit;
+    font-weight: 520;
+    cursor: pointer;
+  }
+  button:active:not(:disabled) {
+    --al-held: 0.42;
+    --al-spread: 26px;
+    --al-fade: 0.08s;
+    --al-fill-in: 0.3s ease-out;
+    scale: 0.965;
+  }
+  button[data-lit]:active:not(:disabled) {
+    --al-held: 0.82;
+    --al-spread: var(--al-full, 340px);
+  }
+  @media (hover: hover) {
+    button:hover {
+      --al-top: light-dark(#ecedf1, #2a2b31);
+      --al-end: light-dark(#e2e3e8, #1f2024);
+    }
+  }
+
+  /* Link */
+  a {
+    border-radius: 0.25rem;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--al-edge);
+    text-underline-offset: 0.25em;
+    text-shadow: 0 0 1.25em transparent;
+    transition:
+      text-decoration-color 0.3s,
+      text-shadow 0.3s;
+  }
+  a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+    text-shadow: 0 0 1.25em var(--al-cast);
+  }
+
+  /* Fields. Light gathers where you are about to write. */
+  input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='image'], [type='submit'], [type='reset'], [type='button'])),
+  textarea,
+  select {
+    --al-rim: var(--al-edge);
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    font: inherit;
+    font-size: max(16px, 1em);
+  }
+  textarea {
+    display: block;
+    min-block-size: 6rem;
+    field-sizing: content;
+    resize: vertical;
+  }
+  ::placeholder {
+    color: var(--al-soft);
+    opacity: 1;
+  }
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select):focus {
+    --al-x: calc(50% - 50% * var(--al-dir));
+    --al-y: 100%;
+    --al-held: 0.2;
+    --al-spread: 80px;
+    --al-fade: 0.25s;
+    --al-fill-in: 0.5s ease-out;
+  }
+
+  /* Labels, groups and hints */
+  label {
+    display: grid;
+    gap: 0.5rem;
+  }
+  label:has(> :is([type='checkbox'], [type='radio'])) {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    cursor: pointer;
+  }
+  fieldset {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+  }
+  legend {
+    padding: 0;
+    font-weight: 520;
+  }
+  small {
+    font-size: 0.875rem;
+    color: var(--al-soft);
+  }
+  label:has(:user-invalid) small {
+    color: var(--al-wrong);
+  }
+
+  /* Disclosure */
+  details {
+    border-radius: 0.875rem;
+    interpolate-size: allow-keywords;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.875rem;
+    font-weight: 520;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border: solid var(--al-soft);
+    border-width: 0 1.5px 1.5px 0;
+    translate: 0 -0.125rem;
+    rotate: 45deg;
+    transition:
+      rotate var(--al-spring),
+      translate var(--al-spring),
+      border-color 0.3s;
+  }
+  [open] > summary::after {
+    translate: 0 0.125rem;
+    border-color: var(--al-ink);
+    rotate: 225deg;
+  }
+  details > :not(summary) {
+    margin: 0.25rem 1.125rem 1.125rem;
+    opacity: 0;
+    translate: 0 -0.375rem;
+    transition:
+      opacity 0.18s,
+      translate 0.32s;
+  }
+  details[open] > :not(summary) {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity 0.3s 0.08s,
+      translate var(--al-spring);
+  }
+  /* flow-root keeps the margins inside the height that moves. Without it they arrive in one jump at the end. */
+  details::details-content {
+    display: flow-root;
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+      content-visibility 0.32s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  /* Dialog, popover and the select's list come into focus as they grow, and leave faster than they came. */
+  dialog,
+  [popover] {
+    max-inline-size: min(27rem, 100vw - 2rem);
+    margin: auto;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.5);
+  }
+  dialog {
+    --al-from: 0.94;
+  }
+  dialog,
+  [popover] {
+    opacity: 0;
+    scale: var(--al-from, 0.9);
+    filter: blur(6px);
+    transition:
+      --al-near 0.4s,
+      opacity 0.18s,
+      scale 0.18s,
+      filter 0.18s,
+      display 0.18s allow-discrete,
+      overlay 0.18s allow-discrete;
+  }
+  :is(dialog[open], [popover]:popover-open) {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+    transition-duration: 0.4s, 0.2s, 0.45s, 0.3s, 0.45s, 0.45s;
+    transition-timing-function: ease, ease, var(--al-settle), ease;
+    @starting-style {
+      opacity: 0;
+      scale: var(--al-from, 0.9);
+      filter: blur(6px);
+    }
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+  dialog[open]::backdrop {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  @supports (position-area: block-end) {
+    [popover] {
+      inset: auto;
+      margin: 0.625rem 0;
+      position-area: block-end span-inline-end;
+      transform-origin: calc(50% - 50% * var(--al-dir)) 0;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
+
+  /* Select. Where the browser lets the list be styled, it is made of the same material. */
+  @supports (appearance: base-select) {
+    select,
+    ::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      align-items: center;
+    }
+    ::picker-icon {
+      content: '';
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border: solid var(--al-soft);
+      border-width: 0 1.5px 1.5px 0;
+      translate: 0 -0.125rem;
+      rotate: 45deg;
+      transition:
+        rotate var(--al-spring),
+        translate var(--al-spring);
+    }
+    select:open::picker-icon {
+      translate: 0 0.125rem;
+      rotate: 225deg;
+    }
+    ::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.375rem;
+      border: 1px solid var(--al-edge);
+      border-radius: 1rem;
+      background: var(--al-panel);
+      color: var(--al-ink);
+      box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.5);
+      transform-origin: 50% 0;
+      opacity: 0;
+      scale: 0.96 0.86;
+      filter: blur(6px);
+      transition:
+        opacity 0.18s,
+        scale 0.18s,
+        filter 0.18s,
+        display 0.18s allow-discrete,
+        overlay 0.18s allow-discrete;
+    }
+    select:open::picker(select) {
+      opacity: 1;
+      scale: 1;
+      filter: blur(0);
+      transition-duration: 0.2s, 0.45s, 0.3s, 0.45s, 0.45s;
+      transition-timing-function: ease, var(--al-settle), ease;
+      @starting-style {
+        opacity: 0;
+        scale: 0.96 0.86;
+        filter: blur(6px);
+      }
+    }
+    option {
+      min-block-size: 2.75rem;
+      padding-inline: 0.75rem;
+      border-radius: 0.625rem;
+      transition:
+        background-color 0.2s,
+        color 0.2s;
+    }
+    option:is(:hover, :focus-visible) {
+      background: var(--al-line);
+    }
+    option:checked {
+      background: var(--al-glow);
+      color: var(--al-on);
+    }
+    option:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  /* In forced colours these stay exactly as the system draws them. */
+  @media (forced-colors: none) {
+    /* Checkbox, radio, switch */
+    :is([type='checkbox'], [type='radio']) {
+      --al-rim: var(--al-edge);
+      --al-full: 3rem;
+      flex: none;
+      display: grid;
+      place-content: center;
+      appearance: none;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      margin: 0;
+      border-radius: 0.4375rem;
+      cursor: pointer;
+    }
+    :is([type='checkbox'], [type='radio'])::before {
+      content: '';
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+      background: var(--al-on);
+      clip-path: polygon(12% 48%, 0 60%, 0 60%, 0 60%, 12% 48%, 12% 48%);
+      opacity: 0;
+      transition:
+        clip-path 0.35s cubic-bezier(0.3, 0, 0.2, 1),
+        translate var(--al-spring),
+        inline-size var(--al-spring),
+        background-color 0.2s,
+        opacity 0.15s;
+    }
+    /* The tick is drawn from its short end. */
+    :is([type='checkbox'], [type='radio']):checked::before,
+    [type='checkbox']:indeterminate::before {
+      clip-path: polygon(12% 48%, 0 60%, 38% 96%, 100% 22%, 88% 10%, 37% 72%);
+      opacity: 1;
+    }
+    :is([type='checkbox'], [type='radio']):active:not(:disabled) {
+      scale: 0.9;
+    }
+    [type='checkbox']:indeterminate::before {
+      clip-path: inset(42% 0);
+    }
+    [type='radio'] {
+      border-radius: 50%;
+    }
+    [type='radio']::before {
+      clip-path: circle(0);
+    }
+    [type='radio']:checked::before {
+      clip-path: circle(32%);
+    }
+    [role='switch'] {
+      place-content: center start;
+      inline-size: 3.25rem;
+      block-size: 1.9375rem;
+      border-radius: 1rem;
+    }
+    /* The knob stretches towards where it is going while you hold it. */
+    [role='switch']::before,
+    [role='switch']:checked::before {
+      inline-size: var(--al-knob, 1.4375rem);
+      block-size: 1.4375rem;
+      margin-inline-start: 0.1875rem;
+      border-radius: 1rem;
+      background: var(--al-edge);
+      clip-path: none;
+      opacity: 1;
+    }
+    [role='switch']:checked::before {
+      background: var(--al-on);
+      translate: calc((2.75rem - var(--al-knob, 1.4375rem)) * var(--al-dir));
+    }
+    [role='switch']:active:not(:disabled) {
+      --al-knob: 1.8125rem;
+      scale: 1;
+    }
+
+    /* Range. The fill is painted by the handle, so it needs no script. */
+    [type='range'] {
+      --al-mark: linear-gradient(#17130d99 0 0) center / 3px 1.125rem no-repeat;
+      appearance: none;
+      inline-size: 100%;
+      block-size: 2.75rem;
+      margin: 0;
+      overflow: clip;
+      border: 0;
+      border-radius: 0.875rem;
+      background: linear-gradient(light-dark(#cfd0d8, #202126), light-dark(#c6c7d0, #17181b));
+      cursor: ew-resize;
+      touch-action: pan-y;
+      transition: scale var(--al-spring);
+    }
+    [type='range']:active:not(:disabled) {
+      scale: 1.012 1.08;
+    }
+    ::-webkit-slider-runnable-track {
+      block-size: 100%;
+    }
+    ::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: 14px;
+      block-size: 2.75rem;
+      background: var(--al-mark), var(--al-glow);
+      border-image: linear-gradient(to var(--al-back), transparent 14px, var(--al-glow) 0, color-mix(in srgb, var(--al-glow) 30%, transparent) 36rem) 0 fill / 0 / var(--al-fill);
+    }
+    ::-moz-range-track {
+      background: none;
+    }
+    ::-moz-range-progress {
+      block-size: 100%;
+      background: linear-gradient(to var(--al-back), var(--al-glow), color-mix(in srgb, var(--al-glow) 30%, transparent) 36rem);
+    }
+    ::-moz-range-thumb {
+      inline-size: 14px;
+      block-size: 100%;
+      border: 0;
+      border-radius: 0;
+      background: var(--al-mark), var(--al-glow);
+    }
+
+    /* Progress is one beam. A meter is measured in cells. */
+    progress,
+    meter {
+      --al-track: light-dark(#bfc1ca, #26272d);
+      appearance: none;
+      display: block;
+      inline-size: 100%;
+      block-size: 0.875rem;
+      overflow: clip;
+      border: 1px solid var(--al-edge);
+      border-radius: 0.4375rem;
+      background: var(--al-track);
+    }
+    ::-webkit-progress-bar,
+    ::-webkit-meter-bar {
+      position: static;
+      transform: none;
+      block-size: 100%;
+      border: 0;
+      border-radius: 0;
+      background: none;
+    }
+    ::-webkit-progress-value {
+      border-inline-end: 3px solid #17130d99;
+      background: var(--al-glow);
+      transition: inline-size var(--al-spring);
+    }
+    ::-moz-progress-bar {
+      background: var(--al-glow);
+    }
+    progress:indeterminate {
+      background: linear-gradient(90deg, transparent, var(--al-glow), transparent) 0 0 / 200% 100% var(--al-track);
+      animation: al-pass 2.6s linear infinite;
+    }
+    progress:indeterminate::-webkit-progress-value {
+      border: 0;
+    }
+    progress:indeterminate::-moz-progress-bar {
+      background: none;
+    }
+    meter {
+      --al-cells: repeating-linear-gradient(to right, #000 0 0.5rem, transparent 0 0.625rem);
+      border-radius: 0.1875rem;
+    }
+    ::-webkit-meter-inner-element {
+      display: block;
+      block-size: 100%;
+    }
+    ::-webkit-meter-optimum-value {
+      background: var(--al-glow);
+      mask: var(--al-cells);
+      transition: inline-size var(--al-spring);
+    }
+    ::-webkit-meter-suboptimum-value {
+      background: var(--al-warm);
+      mask: var(--al-cells);
+      transition: inline-size var(--al-spring);
+    }
+    ::-webkit-meter-even-less-good-value {
+      background: var(--al-wrong);
+      mask: var(--al-cells);
+      transition: inline-size var(--al-spring);
+    }
+    /* Apart from the rules above, because a name a browser doesn't know drops the whole rule. */
+    ::-moz-meter-bar {
+      background: var(--al-glow);
+      mask: var(--al-cells);
+    }
+    :-moz-meter-sub-optimum::-moz-meter-bar {
+      background: var(--al-warm);
+    }
+    :-moz-meter-sub-sub-optimum::-moz-meter-bar {
+      background: var(--al-wrong);
+    }
+  }
+
+  :user-invalid {
+    --al-rim: var(--al-wrong);
+  }
+
+  @media (forced-colors: active) {
+    button,
+    input,
+    select,
+    textarea,
+    details,
+    dialog,
+    [popover] {
+      border-color: ButtonText;
+      background-image: none;
+      box-shadow: none;
+    }
+    button:is([data-lit], :has(+ :popover-open)),
+    form:has(:required):valid [type='submit'] {
+      border: 3px solid Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01s !important;
+      transition-delay: 0s !important;
+      scale: none !important;
+    }
+    details::details-content,
+    dialog::backdrop {
+      transition: none;
+    }
+    ::picker(select) {
+      transition: none;
+    }
+
+    progress:indeterminate {
+      background: linear-gradient(90deg, var(--al-track), var(--al-glow), var(--al-track));
+      animation: none;
+    }
+  }
+}
+
+@keyframes al-pass {
+  from {
+    background-position: 200% 0;
+  }
+}

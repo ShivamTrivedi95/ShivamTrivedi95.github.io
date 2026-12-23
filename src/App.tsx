@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
-import { EDUCATION, EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, RESUME, STRENGTHS, SUMMARY, TOOLS, WITH_AI, type Project } from './content'
+import { AFTERLIGHT, EDUCATION, EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, RESUME, STRENGTHS, SUMMARY, TOOLS, WITH_AI, type Project } from './content'
 import { startAfterlight } from './lib/afterlight'
 import { useCopy } from './lib/page'
 import { Afterlight } from './ui/Afterlight'
@@ -109,10 +109,17 @@ function Material() {
         <Afterlight />
       </div>
       <div className="about">
-        <p>
-          How much light a piece holds tells you what it is. The button that matters is lit. A switch that’s on is lit. A slider fills
-          with light. Press anything and light enters where you touched it, then takes a moment to leave. This whole site is made of it.
-        </p>
+        <div>
+          <p>
+            How much light a piece holds tells you what it is. The button that matters is lit. A switch that’s on is lit. A slider fills
+            with light. Press anything and light enters where you touched it, then takes a moment to leave. This whole site is made of it.
+          </p>
+          <p className="actions">
+            <a className="light button" data-lit href={AFTERLIGHT}>
+              Try it on native HTML
+            </a>
+          </p>
+        </div>
         <ul>
           <li>One rule for importance, state, focus and progress</li>
           <li>Pieces catch light from the pointer and from whatever is lit beside them</li>

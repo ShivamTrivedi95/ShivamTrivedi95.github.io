@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Afterlight for native HTML elements. Shivam Trivedi</title>
+    <meta name="description" content="Fifteen native HTML elements that hold light. Try them with your keyboard, copy the HTML, and read what changed in each version." />
+    <link rel="canonical" href="https://shivamtrivedi95.github.io/afterlight/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Native HTML, holding light" />
+    <meta property="og:description" content="Fifteen native elements in one CSS file. Try them with your keyboard." />
+    <meta property="og:url" content="https://shivamtrivedi95.github.io/afterlight/" />
+    <meta property="og:image" content="https://shivamtrivedi95.github.io/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Before first paint, so the wrong theme never flashes. Without JavaScript the page follows the system.
+      try { var t = localStorage.theme } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    </script>
+    <link rel="stylesheet" href="/afterlight/afterlight.css" />
+    <link rel="stylesheet" href="./page.css" />
+    <script type="module" src="/afterlight/afterlight.js"></script>
+    <script type="module" src="./page.ts"></script>
+  </head>
+  <body class="afterlight">
+    <a class="skip" href="#elements">Skip to the elements</a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name" href="../#top"><img src="../favicon.svg" alt="" width="26" height="26" />Shivam Trivedi</a>
+      <div class="nav-links">
+        <a href="../#work">Work</a>
+        <a href="../#material">Material</a>
+        <a href="../#path">Resume</a>
+        <a href="../#contact">Contact</a>
+      </div>
+      <button type="button" data-theme-button hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="5.5" />
+          <path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" />
+        </svg>
+      </button>
+    </nav>
+
+    <main>
+      <header class="opening">
+        <p class="name">Afterlight, experiment 1</p>
+        <h1>Native HTML, holding light.</h1>
+        <p class="lead">
+          These are the elements your browser already has. I changed how they look and left how they work alone.
+          <span class="by-key"><b>Put the mouse away and press <kbd>Tab</kbd>.</b> The piece you are on lights up, and so do the keys it answers to.</span>
+          <span class="by-touch"><b>Try them here.</b> If you have a keyboard, come back with it: that is where they are at their best.</span>
+        </p>
+        <noscript>
+          <p class="lead">JavaScript is off in your browser, and every element here still works. You only miss the light that follows a mouse, the theme button and the copy buttons.</p>
+        </noscript>
+        <dl class="facts">
+          <div><dt>Version</dt><dd><a href="#versions">{{version}}</a></dd></div>
+          <div><dt>The CSS</dt><dd>{{css}} gzipped</dd></div>
+          <div><dt>Optional script</dt><dd>{{js}} gzipped</dd></div>
+          <div><dt>This whole page</dt><dd>{{page}} gzipped, plus a {{font}} font</dd></div>
+        </dl>
+      </header>
+
+      <section class="part" id="elements" aria-labelledby="elements-title">
+        <h2 id="elements-title">The elements</h2>
+        <p>One rule for all of them: how much light a piece holds tells you its state. Checked, open and ready to send are lit.</p>
+
+        <section class="row" id="button" aria-labelledby="button-title">
+          <div class="about">
+            <h3 id="button-title">Button</h3>
+            <p>The one that matters most is lit before you touch it. The others hold a little light when you press them, and let it go slowly.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> or <kbd>Space</kbd> presses it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: button -->
+            <button type="button" data-lit>Save</button>
+            <button type="button">Cancel</button>
+            <button type="button" disabled>Not available</button>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="link" aria-labelledby="link-title">
+          <div class="about">
+            <h3 id="link-title">Link</h3>
+            <p>Always underlined, so you don’t need colour to find it.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> follows it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: link -->
+            <p>Read <a href="#versions">what changed in each version</a>.</p>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="text" aria-labelledby="text-title">
+          <div class="about">
+            <h3 id="text-title">Text input and textarea</h3>
+            <p>Light gathers in the corner where you are about to write. The textarea grows with your text in browsers that support it.</p>
+            <ul class="keys">
+              <li><kbd>Tab</kbd> moves to the next one</li>
+              <li><kbd>Enter</kbd> starts a new line in the textarea</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: text input and textarea -->
+            <label>
+              Title
+              <input type="text" placeholder="Something short">
+            </label>
+            <label>
+              Notes
+              <textarea placeholder="Something longer"></textarea>
+            </label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="select" aria-labelledby="select-title">
+          <div class="about">
+            <h3 id="select-title">Select</h3>
+            <p>Where the browser lets me style the list, the list matches. Elsewhere you get the system’s own list, which works just as well.</p>
+            <ul class="keys">
+              <li><kbd>Space</kbd> opens the list</li>
+              <li><kbd>↑</kbd> <kbd>↓</kbd> move, or type the first letters</li>
+              <li><kbd>Enter</kbd> chooses, <kbd>Esc</kbd> closes</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: select -->
+            <label>
+              Time of day
+              <select>
+                <option>Dawn</option>
+                <option>Noon</option>
+                <option selected>Dusk</option>
+                <option>Midnight</option>
+              </select>
+            </label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="checkbox" aria-labelledby="checkbox-title">
+          <div class="about">
+            <h3 id="checkbox-title">Checkbox</h3>
+            <p>Lit when checked. The label is part of the target, so you can press the words too.</p>
+            <ul class="keys">
+              <li><kbd>Space</kbd> checks and unchecks it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: checkbox -->
+            <label><input type="checkbox" checked> Keep a copy</label>
+            <label><input type="checkbox"> Tell me when it’s done</label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="radio" aria-labelledby="radio-title">
+          <div class="about">
+            <h3 id="radio-title">Radio group</h3>
+            <p>One stop for <kbd>Tab</kbd>, however many choices there are. The arrows do the rest.</p>
+            <ul class="keys">
+              <li><kbd>↑</kbd> <kbd>↓</kbd> move and choose</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: radio group -->
+            <fieldset>
+              <legend>Show me</legend>
+              <label><input type="radio" name="view"> A day</label>
+              <label><input type="radio" name="view" checked> A week</label>
+              <label><input type="radio" name="view"> A month</label>
+            </fieldset>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="switch" aria-labelledby="switch-title">
+          <div class="about">
+            <h3 id="switch-title">Switch</h3>
+            <p>A checkbox with <code>role="switch"</code>, so a screen reader can say on and off.</p>
+            <ul class="keys">
+              <li><kbd>Space</kbd> turns it on and off</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: switch -->
+            <label><input type="checkbox" role="switch" checked> Quiet mode</label>
+            <label><input type="checkbox" role="switch"> Share my status</label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="range" aria-labelledby="range-title">
+          <div class="about">
+            <h3 id="range-title">Range</h3>
+            <p>It fills with light as you raise it. The handle paints the fill, so there is no script keeping the two together.</p>
+            <ul class="keys">
+              <li><kbd>←</kbd> <kbd>→</kbd> one step</li>
+              <li><kbd>Page Up</kbd> <kbd>Page Down</kbd> bigger steps</li>
+              <li><kbd>Home</kbd> <kbd>End</kbd> all the way</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: range -->
+            <label>
+              Brightness
+              <input type="range" value="60">
+            </label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="progress" aria-labelledby="progress-title">
+          <div class="about">
+            <h3 id="progress-title">Progress and meter</h3>
+            <p>Progress is one beam: something is getting done. A meter is cells: how much there is now. It turns amber, then red, as it gets worse, and the words say it too.</p>
+            <p class="keys">Nothing to press here. They only show a value.</p>
+          </div>
+          <div>
+            <!-- demo: progress and meter -->
+            <label>
+              Copying, 70%
+              <progress value="70" max="100"></progress>
+            </label>
+            <label>
+              Looking for files
+              <progress></progress>
+            </label>
+            <label>
+              Battery, 80%, good
+              <meter value="80" max="100" low="20" high="50" optimum="90"></meter>
+            </label>
+            <label>
+              Battery, 35%, getting low
+              <meter value="35" max="100" low="20" high="50" optimum="90"></meter>
+            </label>
+            <label>
+              Battery, 10%, charge it soon
+              <meter value="10" max="100" low="20" high="50" optimum="90"></meter>
+            </label>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="details" aria-labelledby="details-title">
+          <div class="about">
+            <h3 id="details-title">Disclosure</h3>
+            <p>The same <code>name</code> on both means opening one closes the other. The browser does that by itself.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> or <kbd>Space</kbd> opens and closes it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: disclosure -->
+            <details name="questions">
+              <summary>Where does the light come from?</summary>
+              <p>Gradients. There are no images and no canvas.</p>
+            </details>
+            <details name="questions">
+              <summary>Why does it fade so slowly?</summary>
+              <p>So you can see what you just did.</p>
+            </details>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="dialog" aria-labelledby="dialog-title">
+          <div class="about">
+            <h3 id="dialog-title">Dialog</h3>
+            <p>Opened by a <code>command</code> attribute on the button. The browser keeps <kbd>Tab</kbd> away from the page behind it, and puts you back on the button when it closes.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> or <kbd>Space</kbd> opens it</li>
+              <li><kbd>Esc</kbd> closes it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: dialog -->
+            <button type="button" command="show-modal" commandfor="leave">Leave the page</button>
+            <dialog id="leave" aria-labelledby="leave-title">
+              <h4 id="leave-title">Leave without saving?</h4>
+              <p>This is only a demo. Both buttons just close it.</p>
+              <form method="dialog">
+                <button data-lit autofocus>Stay</button>
+                <button>Leave</button>
+              </form>
+            </dialog>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="popover" aria-labelledby="popover-title">
+          <div class="about">
+            <h3 id="popover-title">Popover</h3>
+            <p>For small things that shouldn’t stop you. The button stays lit while it is open.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> or <kbd>Space</kbd> opens and closes it</li>
+              <li><kbd>Tab</kbd> goes into it</li>
+              <li><kbd>Esc</kbd> closes it</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: popover -->
+            <button type="button" popovertarget="sound">Sound</button>
+            <div id="sound" popover role="group" aria-label="Sound">
+              <label><input type="checkbox" role="switch" checked> Notifications</label>
+              <label><input type="checkbox" role="switch"> Key clicks</label>
+            </div>
+            <!-- end -->
+          </div>
+        </section>
+
+        <section class="row" id="form" aria-labelledby="form-title">
+          <div class="about">
+            <h3 id="form-title">Form</h3>
+            <p>The submit button lights up when every required field is valid. It is never disabled: press it early and the browser takes you to the first problem.</p>
+            <ul class="keys">
+              <li><kbd>Enter</kbd> in a field submits the form</li>
+            </ul>
+          </div>
+          <div>
+            <!-- demo: form -->
+            <form action="#sent">
+              <label>
+                Name
+                <input type="text" autocomplete="name" required>
+              </label>
+              <label>
+                Email
+                <input type="email" autocomplete="email" required aria-describedby="email-hint">
+                <small id="email-hint">Like name@example.com</small>
+              </label>
+              <label><input type="checkbox" required> I know this goes nowhere</label>
+              <button type="submit">Send</button>
+            </form>
+            <!-- end -->
+            <p class="sent" id="sent" tabindex="-1">Everything was valid. Nothing was sent, and nothing was kept.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="part" id="use" aria-labelledby="use-title">
+        <h2 id="use-title">Use it in your project</h2>
+        <p>It is one CSS file with no build step and no framework. This page uses the same file you download.</p>
+        <ol class="steps">
+          <li>
+            <h3>Get the file</h3>
+            <div>
+              <p><a href="/afterlight/afterlight.css" download>Download afterlight.css</a>, version {{version}}. It is MIT licensed, and written to be read.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Add it, and name the parent</h3>
+            <div>
+              <pre tabindex="0" role="region" aria-label="How to add the CSS"><code>&lt;link rel="stylesheet" href="afterlight.css"&gt;
+
+&lt;main class="afterlight"&gt;
+  &lt;button type="button"&gt;Plain HTML goes here&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+              <p>Load it after your reset. Its selectors are as weak as I could make them, so your own CSS wins easily.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Change the light</h3>
+            <div>
+              <pre tabindex="0" role="region" aria-label="How to change the colours"><code>.afterlight {
+  --al-glow: #e6f4ff;
+  --al-cast: rgb(120 190 255 / 0.3);
+}</code></pre>
+              <p>It follows the <code>color-scheme</code> of your page, light or dark.</p>
+            </div>
+          </li>
+          <li>
+            <h3>Add the pointer, if you want it</h3>
+            <div>
+              <p><a href="/afterlight/afterlight.js" download>Download afterlight.js</a> and load it with <code>type="module"</code>. The edge of whatever you point at then catches the light, and light enters a button where you press it. Nothing else depends on it.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="part" id="versions" aria-labelledby="versions-title">
+        <h2 id="versions-title">What’s in each version</h2>
+        <p>This page uses version {{version}}. Every release is listed here, newest first, with what I added, changed or fixed.</p>
+        <ol class="steps">
+          <!-- history -->
+        </ol>
+        <details class="numbers">
+          <summary>How I number versions</summary>
+          <div>
+            <p>A version has three numbers, like {{version}}. When I release a new one, the number that goes up tells you what to expect.</p>
+            <ul>
+              <li><b>The last one:</b> I fixed something. You don’t need to change your HTML.</li>
+              <li><b>The middle one:</b> I added or changed something. Read the list before you update.</li>
+              <li><b>The first one:</b> it is 0 while this is an experiment. It becomes 1 when I think it is ready to rely on.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="part" id="limits" aria-labelledby="limits-title">
+        <h2 id="limits-title">What to know before you use it</h2>
+        <ul class="steps">
+          <li>
+            <h3>Where I tested it</h3>
+            <div>
+              <p>Desktop Chrome and Edge 159 on Windows, by keyboard and mouse, with automated checks for accessibility.</p>
+              <p>Not yet in Firefox or Safari, on a real phone, or with a screen reader. There are rules for Firefox and Safari in the CSS, but I haven’t seen them run.</p>
+            </div>
+          </li>
+          <li>
+            <h3>In older browsers</h3>
+            <div>
+              <p>Most newer CSS is an extra: without it, a list looks like the system’s, or a panel opens without moving. Two things need a recent browser. The dialog button needs <code>command</code>, and the colours need <code>light-dark()</code>.</p>
+            </div>
+          </li>
+          <li>
+            <h3>In forced colours</h3>
+            <div><p>Checkboxes, switches, ranges and meters go back to how the system draws them. Your colours are more important than mine.</p></div>
+          </li>
+          <li>
+            <h3>Not here yet</h3>
+            <div><p>File, colour and date inputs, a search field with suggestions, and tables. The controls in the rest of this site are still separate React components.</p></div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="end">
+      <a href="../#material">Back to Afterlight on the home page</a>
+      <a href="https://github.com/ShivamTrivedi95/ShivamTrivedi95.github.io/tree/main/afterlight">Read the code</a>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import * as m from 'motion/react-m'
-import { EMAIL, GITHUB, LINKEDIN, PROJECTS, RESUME } from '../content'
+import { AFTERLIGHT, EMAIL, GITHUB, LINKEDIN, PROJECTS, RESUME } from '../content'
 import { FADE, SETTLE } from '../lib/motion'
 import { toggleTheme } from '../lib/page'
 
@@ -14,6 +14,13 @@ const visit = (url: string) => () => {
 const ACTIONS: Action[] = [
   { name: 'Go to work', hint: 'Section', run: go('work') },
   { name: 'Go to Afterlight, the material', hint: 'Section', run: go('material') },
+  {
+    name: 'Try Afterlight on native HTML',
+    hint: 'Experiment',
+    run: () => {
+      location.href = AFTERLIGHT
+    },
+  },
   { name: 'Go to resume', hint: 'Section', run: go('path') },
   { name: 'Go to contact', hint: 'Section', run: go('contact') },
   ...Object.values(PROJECTS).flatMap((p) => [
