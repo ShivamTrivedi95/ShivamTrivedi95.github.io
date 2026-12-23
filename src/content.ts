@@ -18,6 +18,7 @@ export const PROJECTS = {
       '60 fps while scrolling a week of 300 events',
     ],
     live: live('daymark'),
+    story: './work/daymark/',
     code: `${GITHUB}/daymark`,
   },
   tideline: {
@@ -32,6 +33,7 @@ export const PROJECTS = {
       'One key switches the whole layout to right-to-left',
     ],
     live: live('tideline'),
+    story: './work/tideline/',
     code: `${GITHUB}/tideline`,
   },
   fieldnotes: {
@@ -46,10 +48,19 @@ export const PROJECTS = {
       'Typing saves as you go, and deleting can be undone',
     ],
     live: live('fieldnotes'),
+    story: './work/fieldnotes/',
     code: `${GITHUB}/fieldnotes`,
   },
 }
 export type Project = (typeof PROJECTS)[keyof typeof PROJECTS]
+
+/** How I work with AI. Every line is something I do on these projects, so keep it true. */
+export const WITH_AI: [step: string, what: string][] = [
+  ['Before', 'I decide what we’re building and why, and give AI the context and clear steps.'],
+  ['After', 'I review the code and check that the architecture still makes sense.'],
+  ['Tests', 'I look at what was tested, and what wasn’t.'],
+  ['Beyond tests', 'I use it myself. A test can pass on something that feels wrong.'],
+]
 
 export const RESUME = './Shivam_Trivedi_Resume.pdf'
 
@@ -122,6 +133,15 @@ export const EDUCATION = [
   ['Bachelor of Engineering, Computer Engineering', 'Atmiya Institute of Technology and Science, Rajkot', 'CPI 7.78 of 10'],
 ]
 
+/** What the page shows. Everything else is in the PDF and on paper. */
+export const STRENGTHS = [
+  ['Every day', 'TypeScript, React, React Native, Next.js'],
+  ['Data-heavy screens', 'TanStack Query, Table and Virtual, AG Grid, WebSocket, Web Workers'],
+  ['Interaction and design systems', 'React Aria, Motion, React Flow, Tiptap, Tailwind CSS, design tokens'],
+  ['Quality', 'Playwright, Vitest, axe-core, WCAG, web performance'],
+]
+
+/** The full list, for the printed resume. */
 export const TOOLS = [
   ['Languages', 'TypeScript, JavaScript, HTML, CSS'],
   ['Frameworks', 'React 18 and 19, React Native, Expo, Next.js, React Router, React Compiler'],

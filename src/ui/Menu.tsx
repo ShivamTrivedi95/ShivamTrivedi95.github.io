@@ -18,6 +18,13 @@ const ACTIONS: Action[] = [
   { name: 'Go to contact', hint: 'Section', run: go('contact') },
   ...Object.values(PROJECTS).flatMap((p) => [
     { name: `Open ${p.name}`, hint: 'Live app', run: visit(p.live) },
+    {
+      name: `How ${p.name} is built`,
+      hint: 'Case study',
+      run: () => {
+        location.href = p.story
+      },
+    },
     { name: `Read the ${p.name} code`, hint: 'GitHub', run: visit(p.code) },
   ]),
   { name: 'Switch light and dark', hint: 'Page', run: () => toggleTheme() },

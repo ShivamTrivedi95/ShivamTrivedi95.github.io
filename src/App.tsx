@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
-import { EDUCATION, EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, RESUME, SUMMARY, TOOLS, type Project } from './content'
+import { EDUCATION, EMAIL, GITHUB, JOBS, LINKEDIN, PROJECTS, RESUME, STRENGTHS, SUMMARY, TOOLS, WITH_AI, type Project } from './content'
 import { startAfterlight } from './lib/afterlight'
 import { useCopy } from './lib/page'
 import { Afterlight } from './ui/Afterlight'
@@ -47,6 +47,7 @@ export function App() {
               <Redact />
             </Product>
             <Material />
+            <WithAI />
             <Path />
           </main>
           <Contact />
@@ -79,6 +80,9 @@ function Product({ id, project, children }: { id: string; project: Project; chil
             </a>
             <a className="light button" href={project.code} target="_blank" rel="noreferrer">
               Read the code
+            </a>
+            <a className="light button" href={project.story}>
+              How it’s built
             </a>
           </p>
         </div>
@@ -119,6 +123,29 @@ function Material() {
   )
 }
 
+function WithAI() {
+  return (
+    <section className="path with-ai" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">
+        AI writes a lot of my code. <span>I answer for all of it.</span>
+      </h2>
+      <p className="path-summary">
+        I use AI every day. Writing code has become the quick part. Deciding what to build, and knowing whether it’s right, still takes
+        a person.
+      </p>
+      <dl className="tools">
+        {WITH_AI.map(([step, what]) => (
+          <div key={step}>
+            <dt>{step}</dt>
+            <dd>{what}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="with-ai-end">AI still gets things past me sometimes. When it does, that’s my mistake to fix.</p>
+    </section>
+  )
+}
+
 function Path() {
   return (
     <section className="path" id="path" aria-labelledby="path-title">
@@ -148,9 +175,9 @@ function Path() {
           </li>
         ))}
       </ol>
-      <h3 className="path-sub">Skills</h3>
+      <h3 className="path-sub">Strongest in</h3>
       <dl className="tools">
-        {TOOLS.map(([k, v]) => (
+        {STRENGTHS.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
             <dd>{v}</dd>

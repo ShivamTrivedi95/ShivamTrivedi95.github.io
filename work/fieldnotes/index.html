@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="manifest" href="../../site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>How Fieldnotes is built. Shivam Trivedi</title>
+    <meta name="description" content="How a journal for debugging lessons checks your text for private words before you can copy it, and what it cannot catch." />
+    <link rel="canonical" href="https://shivamtrivedi95.github.io/work/fieldnotes/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="A share button that can say no" />
+    <meta property="og:description" content="How Fieldnotes is built: the check, its limits, and saving without a save button." />
+    <meta property="og:url" content="https://shivamtrivedi95.github.io/work/fieldnotes/" />
+    <meta property="og:image" content="https://shivamtrivedi95.github.io/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Before first paint, so the wrong theme never flashes.
+      try { var t = localStorage.theme } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    </script>
+  </head>
+  <body>
+    <div id="root" data-story="fieldnotes"><!--app--></div>
+    <script type="module" src="/src/story.tsx"></script>
+  </body>
+</html>

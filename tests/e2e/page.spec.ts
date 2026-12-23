@@ -204,3 +204,55 @@ for (const scheme of ['light', 'dark'] as const)
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([])
   })
+
+const STORIES = { daymark: 'Making room', tideline: 'Pausing takes a photograph', fieldnotes: 'What it can’t catch' }
+for (const [id, section] of Object.entries(STORIES)) {
+  test(`the ${id} case study opens from the page, and leads back`, async ({ page }) => {
+    const title = await page.title()
+    await page.locator(`#${id}`).getByRole('link', { name: 'How it’s built' }).click()
+    await expect(page).toHaveURL(new RegExp(`/work/${id}/$`))
+    await expect(page).not.toHaveTitle(title)
+    expect(await page.locator('.nav img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+    for (const link of await page.getByRole('navigation', { name: 'More case studies' }).getByRole('link').all())
+      expect((await page.request.get(new URL((await link.getAttribute('href'))!, page.url()).href)).ok()).toBe(true)
+    await page.getByRole('link', { name: 'Back to all work' }).click()
+    await expect(page).toHaveURL(new RegExp(`/#${id}$`))
+  })
+
+  test(`the ${id} case study reads without JavaScript`, async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled: false, baseURL: 'http://localhost:4321' })
+    await page.goto(`/work/${id}/`)
+    await expect(page.getByRole('heading', { name: section })).toBeVisible()
+    await page.close()
+  })
+
+  for (const scheme of ['light', 'dark'] as const)
+    test(`the ${id} case study fits every width and passes axe in ${scheme}`, async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(String(e)))
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+      await page.goto(`/work/${id}/`)
+      await page.evaluate((s) => (document.documentElement.dataset.theme = s), scheme)
+      for (const width of [320, 768, 3840, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        await page.waitForTimeout(300)
+        const spill = await page.evaluate(() =>
+          [...document.querySelectorAll('.screen *')]
+            .filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.tide-list, .skip, .sr-only, pre'))
+            .map((e) => e.className || e.tagName),
+        )
+        expect(spill, `${width}px`).toEqual([])
+      }
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([])
+      expect(errors).toEqual([])
+    })
+}
+
+test('says how AI is used, without JavaScript too', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL: 'http://localhost:4321' })
+  await page.goto('/')
+  const section = page.getByRole('region', { name: 'AI writes a lot of my code. I answer for all of it.' })
+  await expect(section.getByRole('term')).toHaveText(['Before', 'After', 'Tests', 'Beyond tests'])
+  await page.close()
+})

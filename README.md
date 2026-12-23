@@ -1,4 +1,6 @@
-# shivamtrivedi95.github.io
+<a href="https://shivamtrivedi95.github.io/"><img src="docs/banner.png" alt="Shivam Trivedi. Software you can feel." width="100%"></a>
+
+# <img src="public/favicon.svg" alt="" width="28" height="28"> shivamtrivedi95.github.io
 
 **Software you can feel.** My portfolio: three open-source products you can use on the page, an interface material I'm trying out, and my resume.
 
@@ -21,6 +23,7 @@ Glass bends the light behind it. Afterlight keeps the light you give it. How muc
 
 - **One motion language.** Things settle without overshooting. Only the line at the top may swing, because it's the only thing under tension. It's a plucked string: the shape you let go of is split into 8 sine waves that swing at their own speeds. See `src/lib/motion.ts`.
 - **Small working versions, not screenshots.** The calendar uses the same overlap layout as [Daymark](https://github.com/ShivamTrivedi95/daymark). The log holds still while you read, like [Tideline](https://github.com/ShivamTrivedi95/tideline). The sentence hides words like [Fieldnotes](https://github.com/ShivamTrivedi95/fieldnotes), including in what you copy.
+- **A case study for each product,** in `work/`: what was hard, how it works, what it costs and what is missing. They share one frame, `src/ui/Story.tsx`.
 - **The resume is a real PDF** you can download. Printing the page also gives one, as plain text in reading order.
 - **It reads without JavaScript.** The build renders the page to HTML first.
 
@@ -38,6 +41,14 @@ Chrome, 1440 × 900, production build.
 - **JavaScript:** 117 KB gzipped, plus 6 KB of CSS.
 - **Accessibility:** axe finds no problems in light or dark. Everything works by keyboard, calendar events included. With reduced motion on, nothing swings and the log starts paused.
 - **Layout:** nothing spills sideways at 8 widths from 320 px to 3840 px. Tested in desktop Chrome, not on real phones yet.
+
+## Built with AI
+
+**AI writes fast. I think first, check everything, and own the result.**
+
+I use AI extensively, and I'm responsible for everything here. I decide what to build, review the code, check the architecture and what the tests cover, then use it myself, because passing tests don't tell you how something feels.
+
+To check it yourself: `npm run test:e2e` runs 35 browser tests, including accessibility and eight screen widths.
 
 ## Run it
 
