@@ -36,6 +36,7 @@ To release a version: add it to the top of the changelog, change the number in t
 - **One motion language.** Things settle without overshooting. Only the line at the top may swing, because it's the only thing under tension. It's a plucked string: the shape you let go of is split into 8 sine waves that swing at their own speeds. See `src/lib/motion.ts`.
 - **Small working versions, not screenshots.** The calendar uses the same overlap layout as [Daymark](https://github.com/ShivamTrivedi95/daymark). The log holds still while you read, like [Tideline](https://github.com/ShivamTrivedi95/tideline). The sentence hides words like [Fieldnotes](https://github.com/ShivamTrivedi95/fieldnotes), including in what you copy.
 - **A case study for each product,** in `work/`: what was hard, how it works, what it costs and what is missing. They share one frame, `src/ui/Story.tsx`.
+- **Calendars to test Daymark with,** from 15 events to 5,000. The page writes them as you download them, so they land on the current week. See `src/lib/samples.ts`.
 - **The resume is a real PDF** you can download. Printing the page also gives one, as plain text in reading order.
 - **It reads without JavaScript.** The build renders the page to HTML first.
 
@@ -60,7 +61,7 @@ Chrome, 1440 × 900, production build.
 
 I use AI extensively, and I'm responsible for everything here. I decide what to build, review the code, check the architecture and what the tests cover, then use it myself, because passing tests don't tell you how something feels.
 
-To check it yourself: `npm run test:e2e` runs 54 browser tests, including accessibility and eight screen widths.
+To check it yourself: `npm run test:e2e` runs 60 browser tests, including accessibility and eight screen widths.
 
 ## Run it
 

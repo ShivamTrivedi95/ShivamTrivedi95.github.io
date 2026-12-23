@@ -1,5 +1,6 @@
 import { PROJECTS } from '../content'
 import { Calendar } from './Calendar'
+import { Samples } from './Samples'
 import { Code, Source, Story, Table } from './Story'
 
 /**
@@ -177,6 +178,8 @@ location.reload()`}</Code>
           <Source id="daymark" file="src/ui/WeekGrid.tsx" />
         </p>
       </section>
+
+      <Samples />
 
       <section>
         <h2>A week you can take with you</h2>
