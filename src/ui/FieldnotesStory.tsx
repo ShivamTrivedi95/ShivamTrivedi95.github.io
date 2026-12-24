@@ -78,6 +78,23 @@ export function FieldnotesStory() {
       </section>
 
       <section>
+        <h2>The detail that broke the field</h2>
+        <p>
+          When you finish a rule, it gets a yellow highlight, like a marker pen. It’s a small thing, and I like it. For the first day it
+          also ate what you typed.
+        </p>
+        <p>
+          The highlight appeared when there was some text and nobody was editing. Clicking a finished rule marked it as being edited.
+          Clicking the empty box didn’t. So after your first letter the box turned into the highlight, and the rest of the sentence went
+          to the keyboard shortcuts.
+        </p>
+        <p>
+          It looked finished, so I believed it was. A test found it by typing one letter at a time, like a person does. The fix was one
+          line. <Source id="fieldnotes" file="src/components/LessonEditor.tsx" />
+        </p>
+      </section>
+
+      <section>
         <h2>Saving without a save button</h2>
         <p>
           The editor keeps its own draft and writes it to the browser’s database 300 ms after you stop typing. The risk is in that gap.

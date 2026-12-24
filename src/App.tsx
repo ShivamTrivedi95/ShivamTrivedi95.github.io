@@ -47,6 +47,7 @@ export function App() {
               <Redact />
             </Product>
             <Material />
+            <Rejected />
             <WithAI />
             <Path />
           </main>
@@ -125,6 +126,28 @@ function Material() {
           <li>Pieces catch light from the pointer and from whatever is lit beside them</li>
           <li>Painted in CSS, so any component can use it by adding one class</li>
         </ul>
+      </div>
+    </section>
+  )
+}
+
+/** Both rejected versions are real. Keep it true if the site changes again. */
+function Rejected() {
+  return (
+    <section className="path rejected" id="rejected" aria-labelledby="rejected-title">
+      <h2 id="rejected-title">
+        This is the third version of this site. <span>The first two worked.</span>
+      </h2>
+      <div>
+        <p>
+          The first had a lot of animation, and it felt funky. I wanted something calm. The second had a background of threads that sank
+          under whatever you put on it. It ran at 60 frames a second, but it was only a background, and I wanted something that could live
+          in every button and slider.
+        </p>
+        <p>
+          So I said no to both. One thing stayed from each of them: the line at the top that you can pull. It does nothing useful. I kept it
+          because I like how it feels. Afterlight, the material above, came after that.
+        </p>
       </div>
     </section>
   )

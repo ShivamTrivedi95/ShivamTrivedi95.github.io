@@ -3,7 +3,7 @@
 import { chromium } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
 
-const folder = new URL('../../../resume-public/', import.meta.url)
+const folder = new URL('../../../resume/', import.meta.url)
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage()
 await page.goto(new URL('resume.html', folder).href)

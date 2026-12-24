@@ -371,6 +371,9 @@ button {
 .about li:first-child {
   padding-block-start: 0;
 }
+.about li:last-child {
+  border: 0;
+}
 @media (min-width: 860px) {
   .about {
     grid-template-columns: 1fr 1fr;
@@ -787,6 +790,22 @@ button {
   .path li {
     grid-template-columns: 4fr 8fr;
   }
+}
+
+.rejected h2 {
+  max-width: 17em;
+  margin-block-end: 24px;
+}
+.rejected h2 span {
+  color: var(--faint);
+}
+.rejected p {
+  max-width: 40em;
+  font-size: 1.125rem;
+  color: var(--soft);
+}
+.rejected p + p {
+  margin-block-start: 1em;
 }
 
 .with-ai h2 {
