@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { VERSIONS } from '../../src/versions'
 
 /** A fingerprint of what a canvas has drawn. */
 const drawn = async (page: Page, where: string) => (await page.locator(where).screenshot()).toString('base64')
@@ -164,6 +165,29 @@ test('hidden words stay out of the copied text', async ({ page, context }) => {
   expect(text).toContain('████')
 })
 
+test('the plan keeps your item when the view changes, and pushes only what it must', async ({ page }) => {
+  const plan = page.locator('.plan')
+  const on = plan.locator('[aria-pressed=true]')
+  await plan.getByRole('button', { name: /^Wire the base/ }).click()
+  await plan.getByRole('radio', { name: 'List' }).press('ArrowRight')
+  await expect(plan.getByRole('region', { name: 'In progress' }).locator('[aria-pressed=true]')).toHaveText(/^Wire the base/)
+  // Only the item you're on travels.
+  expect(await plan.evaluate((el) => el.querySelectorAll('.plan-item').length)).toBe(6)
+  await plan.getByRole('radio', { name: 'Gantt' }).check({ force: true })
+  await expect(on).toHaveText(/^Wire the base/)
+  await plan.getByRole('switch', { name: 'Glass is 3 days late' }).click()
+  await expect(plan.getByRole('status')).toContainText('Launch day moves 2 days')
+  await expect(on).toHaveText(/day 5 to 8/)
+})
+
+for (const [id, folder] of Object.entries({ daymark: 'daymark', tideline: 'tideline', fieldnotes: 'fieldnotes', steadline: 'planlight' }))
+  test(`the versions listed for ${id} are the ones in the app`, () => {
+    const file = `../${folder}/src/versions.ts`
+    test.skip(!existsSync(file), 'The app is not in the next folder')
+    const numbers = [...readFileSync(file, 'utf8').matchAll(/number: '([\d.]+)'/g)].map((m) => m[1])
+    expect(VERSIONS[id as keyof typeof VERSIONS].rows.map((r) => r[0])).toEqual(numbers)
+  })
+
 test('command menu finds, runs and closes', async ({ page }) => {
   const theme = await page.locator('html').getAttribute('data-theme')
   await page.keyboard.press('Control+k')
@@ -205,7 +229,7 @@ for (const scheme of ['light', 'dark'] as const)
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([])
   })
 
-const STORIES = { daymark: 'Making room', tideline: 'Pausing takes a photograph', fieldnotes: 'What it can’t catch' }
+const STORIES = { daymark: 'Making room', tideline: 'Pausing takes a photograph', fieldnotes: 'What it can’t catch', steadline: 'Only one thing moves' }
 for (const [id, section] of Object.entries(STORIES)) {
   test(`the ${id} case study opens from the page, and leads back`, async ({ page }) => {
     const title = await page.title()
@@ -223,6 +247,7 @@ for (const [id, section] of Object.entries(STORIES)) {
     const page = await browser.newPage({ javaScriptEnabled: false, baseURL: 'http://localhost:4321' })
     await page.goto(`/work/${id}/`)
     await expect(page.getByRole('heading', { name: section })).toBeVisible()
+    await expect(page.locator('#versions tbody th')).toHaveText(VERSIONS[id as keyof typeof VERSIONS].rows.map((r) => r[0]))
     await page.close()
   })
 

@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { PROJECTS } from '../content'
 import { startAfterlight } from '../lib/afterlight'
+import { VERSIONS } from '../versions'
 import { Nav } from './Nav'
 
 export type StoryId = keyof typeof PROJECTS
@@ -33,6 +34,10 @@ export function Story({ id, title, intro, demo, note, children }: Props) {
             </div>
             <article className="story">
               {children}
+              <section id="versions">
+                <h2>How it has changed</h2>
+                <Table caption={VERSIONS[id].where} head={['Version', 'Date', 'What changed']} rows={VERSIONS[id].rows} />
+              </section>
               <p className="actions" data-room>
                 <a className="light button" data-lit href={project.live} target="_blank" rel="noreferrer">
                   Open {project.name}

@@ -2,7 +2,7 @@
 
 # <img src="public/favicon.svg" alt="" width="28" height="28"> shivamtrivedi95.github.io
 
-**Software you can feel.** My portfolio: three open-source products you can use on the page, an interface material I'm trying out, and my resume.
+**Software you can feel.** My portfolio: four open-source products you can use on the page, an interface material I'm trying out, and my resume.
 
 ## Afterlight, the material
 
@@ -34,9 +34,9 @@ To release a version: add it to the top of the changelog, change the number in t
 ## The rest
 
 - **One motion language.** Things settle without overshooting. Only the line at the top may swing, because it's the only thing under tension. It's a plucked string: the shape you let go of is split into 8 sine waves that swing at their own speeds. See `src/lib/motion.ts`.
-- **Small working versions, not screenshots.** The calendar uses the same overlap layout as [Daymark](https://github.com/ShivamTrivedi95/daymark). The log holds still while you read, like [Tideline](https://github.com/ShivamTrivedi95/tideline). The sentence hides words like [Fieldnotes](https://github.com/ShivamTrivedi95/fieldnotes), including in what you copy.
+- **Small working versions, not screenshots.** The calendar uses the same overlap layout as [Daymark](https://github.com/ShivamTrivedi95/daymark). The log holds still while you read, like [Tideline](https://github.com/ShivamTrivedi95/tideline). The sentence hides words like [Fieldnotes](https://github.com/ShivamTrivedi95/fieldnotes), including in what you copy. The plan changes view and keeps your place, like [Steadline](https://github.com/ShivamTrivedi95/steadline).
 - **The versions I rejected.** This is the third one. The page says what was wrong with the first two, and what stayed.
-- **A case study for each product,** in `work/`: what was hard, how it works, what it costs and what is missing. They share one frame, `src/ui/Story.tsx`.
+- **A case study for each product,** in `work/`: what was hard, how it works, what it costs, what is missing and what changed in each version. They share one frame, `src/ui/Story.tsx`. The versions are in `src/versions.ts`, and a test compares them with the apps when they are in the next folder.
 - **Calendars to test Daymark with,** from 15 events to 5,000. The page writes them as you download them, so they land on the current week. See `src/lib/samples.ts`.
 - **The resume is a real PDF** you can download. Printing the page also gives one, as plain text in reading order.
 - **It reads without JavaScript.** The build renders the page to HTML first.
@@ -62,7 +62,7 @@ Chrome, 1440 × 900, production build.
 
 I use AI extensively, and I'm responsible for everything here. I decide what to build, review the code, check the architecture and what the tests cover, then use it myself, because passing tests don't tell you how something feels.
 
-To check it yourself: `npm run test:e2e` runs 60 browser tests, including accessibility and eight screen widths.
+To check it yourself: `npm run test:e2e` runs 69 browser tests, including accessibility and eight screen widths.
 
 ## Run it
 

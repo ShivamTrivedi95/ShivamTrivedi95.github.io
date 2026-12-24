@@ -80,8 +80,8 @@ export function FieldnotesStory() {
       <section>
         <h2>The detail that broke the field</h2>
         <p>
-          When you finish a rule, it gets a yellow highlight, like a marker pen. It’s a small thing, and I like it. For the first day it
-          also ate what you typed.
+          When you finish a rule, it gets a yellow highlight, like a marker pen. For the first day, that
+          highlight also ate what you typed.
         </p>
         <p>
           The highlight appeared when there was some text and nobody was editing. Clicking a finished rule marked it as being edited.

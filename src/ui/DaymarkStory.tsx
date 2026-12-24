@@ -4,7 +4,7 @@ import { Samples } from './Samples'
 import { Code, Source, Story, Table } from './Story'
 
 /**
- * Describes the published version, last checked against Daymark 2e7025d (24 December 2026).
+ * Describes the published version, last checked against Daymark 0.4.1 (24 December 2026).
  * Numbers come from Daymark's README and its `npm run perf`.
  */
 export function DaymarkStory() {

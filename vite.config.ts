@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), afterlight()],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'afterlight/index.html', 'work/daymark/index.html', 'work/tideline/index.html', 'work/fieldnotes/index.html'],
+      input: ['index.html', 'afterlight/index.html', 'work/daymark/index.html', 'work/tideline/index.html', 'work/fieldnotes/index.html', 'work/steadline/index.html'],
     },
   },
 })

@@ -23,7 +23,7 @@ await Promise.all(
     await page.mouse.up()
     await page.waitForTimeout(190)
     await shot('swinging')
-    for (const id of ['daymark', 'tideline', 'fieldnotes', 'material']) {
+    for (const id of ['daymark', 'tideline', 'fieldnotes', 'steadline', 'material']) {
       await page.evaluate((i) => {
         const el = document.querySelector(`#${i} .stage`)
         scrollTo({ top: el.getBoundingClientRect().top + scrollY - 130, behavior: 'instant' })

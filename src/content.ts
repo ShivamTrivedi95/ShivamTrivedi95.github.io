@@ -52,6 +52,21 @@ export const PROJECTS = {
     story: './work/fieldnotes/',
     code: `${GITHUB}/fieldnotes`,
   },
+  steadline: {
+    rest: 'Pick an item, change the view, and it comes with you.',
+    name: 'Steadline',
+    line: 'One plan, three views, and you keep your place.',
+    about:
+      'A project plan as a list, a board and a Gantt chart. Your filter, selection and undo stay with you in all three. The list is finished. The board and the Gantt are still early versions.',
+    facts: [
+      'Shows what a delay will move before you let go',
+      'Filters 50,000 items in about 30 ms',
+      'Opens and saves CSV, inside your browser',
+    ],
+    live: live('steadline'),
+    story: './work/steadline/',
+    code: `${GITHUB}/steadline`,
+  },
 }
 export type Project = (typeof PROJECTS)[keyof typeof PROJECTS]
 

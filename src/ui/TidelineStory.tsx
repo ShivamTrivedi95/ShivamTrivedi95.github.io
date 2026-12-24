@@ -123,14 +123,35 @@ export function TidelineStory() {
       </section>
 
       <section>
+        <h2>The first few seconds</h2>
+        <p>
+          For a while, a slow connection showed you a blank page until all the code had arrived. Then the worker, which makes the rows,
+          was a second download.
+        </p>
+        <p>
+          Now the name, one line about what this is, and “Opening the stream” are in the page itself, in English or Arabic. The worker
+          travels inside the main file and sends its first rows at once. I also took out an animation library that was there for two
+          small effects. <Source id="tideline" file="index.html" />
+        </p>
+        <Table
+          caption="Before and after, on a simulated slow 4G connection."
+          head={['Until you see', 'Before', 'After']}
+          rows={[
+            ['The first words', '1.7 s', '0.5 s'],
+            ['The first log rows', '2.3 s', '1.9 s'],
+          ]}
+        />
+      </section>
+
+      <section>
         <h2>What it measures</h2>
         <Table
-          caption="Chrome, 1440 × 900, Intel Core i7-1355U, with 500,000 events in memory and about 10,000 arriving a second."
+          caption="Chrome, 1440 × 900, Intel Core i7-1355U, with 500,000 events in memory and about 10,000 arriving a second. The slowest response is a range, because it changes from run to run."
           head={['While', 'Average', 'Slowest response']}
           rows={[
-            ['Typing a filter, live', '60 fps', '56 ms'],
-            ['Scrolling fast, paused', '60 fps', '40 ms'],
-            ['Sorting, then switching language', '60 fps', '48 ms'],
+            ['Typing a filter, live', '60 fps', '56 to 96 ms'],
+            ['Scrolling fast, paused', '60 fps', '40 to 64 ms'],
+            ['Sorting, then switching language', '60 fps', '48 to 96 ms'],
           ]}
         />
         <p>

@@ -8,6 +8,7 @@ import { Calendar } from './ui/Calendar'
 import { Hero } from './ui/Hero'
 import { Menu } from './ui/Menu'
 import { Nav } from './ui/Nav'
+import { Plan } from './ui/Plan'
 import { Redact } from './ui/Redact'
 import { Stream } from './ui/Stream'
 
@@ -45,6 +46,9 @@ export function App() {
             </Product>
             <Product id="fieldnotes" project={PROJECTS.fieldnotes}>
               <Redact />
+            </Product>
+            <Product id="steadline" project={PROJECTS.steadline}>
+              <Plan />
             </Product>
             <Material />
             <Rejected />
