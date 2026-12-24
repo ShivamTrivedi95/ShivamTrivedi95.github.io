@@ -66,8 +66,8 @@ export function Samples() {
         done. For live numbers, turn on the Craft meter in Daymark’s settings.
       </p>
       <p>
-        Two things I already know. With hundreds of events in a day, the week view pushes some of them over into the next day. And with
-        5,000 in a month, opening month view held the page up for almost a second on my laptop.
+        One thing I already know. With hundreds of events in a day, week view keeps them all inside that day, but most are too thin to
+        read. Day view gives them more room.
       </p>
       <p>
         Tell me what else felt slow or wrong.{' '}
