@@ -1,7 +1,7 @@
 import { Plan } from './Plan'
 import { Code, Source, Story, Table } from './Story'
 
-/** Describes Steadline 0.5.0. Every number comes from its README or its own measurements. */
+/** Describes Steadline 0.8.0. Every number comes from its README or its own measurements. */
 export function SteadlineStory() {
   return (
     <Story
@@ -21,7 +21,7 @@ export function SteadlineStory() {
           In Steadline only the item you’re on travels, together with any you have selected, up to 12. Everything else simply appears.
           The item lands at the same height on the screen where there’s room, so your eyes can stay where they are. It takes a fifth of a
           second, it doesn’t bounce, and if you change your mind halfway it starts again from where it is.{' '}
-          <Source id="steadline" file="src/motion.ts" />
+          <Source id="steadline" file="src/lib/motion.ts" />
         </p>
       </section>
 
@@ -34,7 +34,7 @@ export function SteadlineStory() {
         <p>
           Every change goes through one function, which keeps the rows from before and after. Undo puts the old rows back. It doesn’t need
           to know which view you were in, or whether you renamed one item or gave a thousand of them a new owner.{' '}
-          <Source id="steadline" file="src/store.ts" />
+          <Source id="steadline" file="src/store/history.ts" />
         </p>
       </section>
 
@@ -56,12 +56,38 @@ queue.push(id)`}</Code>
       </section>
 
       <section>
+        <h2>One sentence before the table</h2>
+        <p>
+          A plan can say 19 February while its own late work already makes that impossible. So every view opens with the date it is
+          really heading for, what is holding it up, and how much waits for that. It uses the same rule as dragging a bar, and it assumes
+          late work can be finished today at the earliest. <Source id="steadline" file="src/engine/standing.ts" />
+        </p>
+        <p>
+          In the list, one line for today runs down every row. Finished work is solid, work ahead is open, and dots show how long an item can
+          still slip before the end moves.
+        </p>
+      </section>
+
+      <section>
+        <h2>Quiet, so one thing can be loud</h2>
+        <p>
+          My first layouts gave everything the same weight. Two titles competed, five things started on five different lines, and every
+          word in a row was as strong as the name. Now everything above the work starts on one line, that sentence is the only large
+          text, and there is one main button. In a row, the name leads and the rest is a step quieter.
+        </p>
+        <p>
+          The head is the same in every view, so nothing above the work moves when you switch. A test measures those edges, so they can’t
+          drift apart again. <Source id="steadline" file="tests/browser/look.mjs" />
+        </p>
+      </section>
+
+      <section>
         <h2>An edit can’t make an item vanish</h2>
         <p>
           Say you filter for late work and mark one item as done. It no longer matches, so most tables remove it at once. You’re left
           wondering if you changed the right one, and the next item is now under your pointer.
         </p>
-        <p>In Steadline the item stays where it is, dimmed, until you change the filter.</p>
+        <p>In Steadline the item stays where it is, dimmed, until you change the filter. A short message says why it’s still there.</p>
       </section>
 
       <section>
@@ -75,16 +101,25 @@ queue.push(id)`}</Code>
           caption="Headless Chrome, 1440 × 860, Intel Core i7-1355U at full speed, with 50,000 items. When the laptop slows itself down, these can take about twice as long."
           head={['While', 'Usual', 'Slowest']}
           rows={[
-            ['Scrolling, per frame', '16.6 ms', '24 ms'],
-            ['Filtering', '32 ms', '53 ms'],
-            ['Sorting', '68 ms', '131 ms'],
-            ['Changing one status', '54 ms', '60 ms'],
-            ['Undo', '60 ms', '77 ms'],
+            ['Scrolling, per frame', '16.6 ms', '28 ms'],
+            ['Filtering', '30 ms', '47 ms'],
+            ['Sorting', '55 ms', '102 ms'],
+            ['Changing one status', '59 ms', '72 ms'],
+            ['Undo', '65 ms', '71 ms'],
           ]}
         />
         <p>
-          Two goals are still missed. Sorting should never take more than 100 ms, and the first visit downloads 237 KB of JavaScript
-          instead of 200.
+          Two goals are still missed. Sorting should never take more than 100 ms, and it just does. The first visit downloads 247 KB of
+          JavaScript instead of 200.
+        </p>
+      </section>
+
+      <section>
+        <h2>A place for every file</h2>
+        <p>
+          The code had grown into a few long files. I split it by what you can use: the list, the board, the Gantt and the item panel each
+          have a folder. The rules about dates know nothing about the screen, so they are tested without a browser. Colours,
+          distances and timings are set in one file. <Source id="steadline" file="src/styles/tokens.css" />
         </p>
       </section>
 
@@ -93,7 +128,7 @@ queue.push(id)`}</Code>
         <p>Phase 1 of 5 is done: the engine and the full list. The board and the Gantt work, but they are early versions.</p>
         <ul>
           <li>
-            <b>Your plan isn’t saved.</b> Refresh the page and the demo comes back, so save your plan as CSV first.
+            <b>Your plan stays in one browser.</b> A refresh keeps it, but clearing the browser’s data removes it, and undo starts again.
           </li>
           <li>
             <b>No sub-items or custom fields,</b> and you can’t draw a new connection between two bars yet.
