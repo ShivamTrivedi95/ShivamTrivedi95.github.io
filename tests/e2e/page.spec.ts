@@ -180,9 +180,9 @@ test('the plan keeps your item when the view changes, and pushes only what it mu
   await expect(on).toHaveText(/day 5 to 8/)
 })
 
-for (const [id, folder] of Object.entries({ daymark: 'daymark', tideline: 'tideline', fieldnotes: 'fieldnotes', steadline: 'planlight' }))
+for (const [id, folder] of Object.entries({ daymark: 'daymark/src', tideline: 'tideline/src', fieldnotes: 'fieldnotes/src', steadline: 'steadline/src/features/versions' }))
   test(`the versions listed for ${id} are the ones in the app`, () => {
-    const file = `../${folder}/src/versions.ts`
+    const file = `../${folder}/versions.ts`
     test.skip(!existsSync(file), 'The app is not in the next folder')
     const numbers = [...readFileSync(file, 'utf8').matchAll(/number: '([\d.]+)'/g)].map((m) => m[1])
     expect(VERSIONS[id as keyof typeof VERSIONS].rows.map((r) => r[0])).toEqual(numbers)
