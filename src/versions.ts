@@ -35,6 +35,7 @@ export const VERSIONS: Record<keyof typeof PROJECTS, { where: string; rows: Row[
   steadline: {
     where: 'The full list is in Steadline, under “What’s new” in the sidebar.',
     rows: [
+      ['0.9.0', '28 Dec 2026', 'Asks before it deletes, switches views in one short movement, and has calmer panels for options and columns.'],
       ['0.8.0', '28 Dec 2026', 'Room to breathe: one head for every view, margins around the work, and names that lead each row.'],
       ['0.7.0', '28 Dec 2026', 'A new look for the list: it opens with what matters most, and one line for today runs down every row.'],
       ['0.6.0', '27 Dec 2026', 'Keeps your plan in the browser, marks what is at risk, and answers every press.'],

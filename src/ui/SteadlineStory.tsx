@@ -1,7 +1,7 @@
 import { Plan } from './Plan'
 import { Code, Source, Story, Table } from './Story'
 
-/** Describes Steadline 0.8.0. Every number comes from its README or its own measurements. */
+/** Describes Steadline 0.9.0. Every number comes from its README or its own measurements. */
 export function SteadlineStory() {
   return (
     <Story
@@ -19,7 +19,7 @@ export function SteadlineStory() {
         </p>
         <p>
           In Steadline only the item you’re on travels, together with any you have selected, up to 12. Everything else simply appears.
-          The item lands at the same height on the screen where there’s room, so your eyes can stay where they are. It takes a fifth of a
+          The item lands at the same height on the screen where there’s room, so your eyes can stay where they are. It takes about an eighth of a
           second, it doesn’t bounce, and if you change your mind halfway it starts again from where it is.{' '}
           <Source id="steadline" file="src/lib/motion.ts" />
         </p>
@@ -109,7 +109,7 @@ queue.push(id)`}</Code>
           ]}
         />
         <p>
-          Two goals are still missed. Sorting should never take more than 100 ms, and it just does. The first visit downloads 247 KB of
+          Two goals are still missed. Sorting should never take more than 100 ms, and it just does. The first visit downloads 258 KB of
           JavaScript instead of 200.
         </p>
       </section>
@@ -119,7 +119,7 @@ queue.push(id)`}</Code>
         <p>
           The code had grown into a few long files. I split it by what you can use: the list, the board, the Gantt and the item panel each
           have a folder. The rules about dates know nothing about the screen, so they are tested without a browser. Colours,
-          distances and timings are set in one file. <Source id="steadline" file="src/styles/tokens.css" />
+          distances and timings are set in one file. <Source id="steadline" file="src/styles.css" />
         </p>
       </section>
 
