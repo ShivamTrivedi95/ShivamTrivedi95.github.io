@@ -55,9 +55,9 @@ export const PROJECTS = {
   steadline: {
     rest: 'Pick an item, change the view, and it comes with you.',
     name: 'Steadline',
-    line: 'One plan, three views, and you keep your place.',
+    line: 'One plan, five views, and you keep your place.',
     about:
-      'A project plan as a list, a board and a Gantt chart. Your filter, selection and undo stay with you in all three. The list is finished. The board and the Gantt are still early versions.',
+      'A project plan as a list, board, Gantt chart, calendar and workload. Your filter, selection and undo stay with you in all five. Each view is also a package for other React apps.',
     facts: [
       'Says when the plan will really end, and what is holding it up',
       'Shows what a delay will move before you let go',

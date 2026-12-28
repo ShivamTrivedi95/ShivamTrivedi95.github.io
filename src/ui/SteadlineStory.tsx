@@ -1,7 +1,7 @@
 import { Plan } from './Plan'
 import { Code, Source, Story, Table } from './Story'
 
-/** Describes Steadline 0.9.0. Every number comes from its README or its own measurements. */
+/** Describes Steadline 1.0.0. Every number comes from its README or its own measurements. */
 export function SteadlineStory() {
   return (
     <Story
@@ -28,8 +28,8 @@ export function SteadlineStory() {
       <section>
         <h2>The views never talk to each other</h2>
         <p>
-          The list, the board and the Gantt read from one store and send their changes back to it. So a change you make on the board is
-          already true in the list. Your filter, selection and open item aren’t copied across either. There is only one of each.
+          The list, board, Gantt, calendar and workload read from one store and send their changes back to it. So a change you make on the
+          board is already true in the list, also when the two are side by side. Your filter, selection and open item aren’t copied across either. There is only one of each.
         </p>
         <p>
           Every change goes through one function, which keeps the rows from before and after. Undo puts the old rows back. It doesn’t need
@@ -52,6 +52,19 @@ queue.push(id)`}</Code>
         <p>
           The demo above does the same. The glass is three days late, but launch day moves only two, because there was a free day before
           it. <Source id="steadline" file="src/engine/schedule.ts" />
+        </p>
+      </section>
+
+      <section>
+        <h2>Fix a full week where you find it</h2>
+        <p>
+          Seeing that someone has too much to do is the easy half. In the workload view you open that week, see what’s in it and who has
+          room, and drag an item to one of them. Both numbers change before you let go, so you know if it helps.{' '}
+          <Source id="steadline" file="src/engine/workload.ts" />
+        </p>
+        <p>
+          Late work counts in this week, because that’s when somebody has to do it. If it stayed in the week it was planned for, the
+          busiest people would look free.
         </p>
       </section>
 
@@ -98,7 +111,7 @@ queue.push(id)`}</Code>
           the screen are drawn, and that is what matters most here.
         </p>
         <Table
-          caption="Headless Chrome, 1440 × 860, Intel Core i7-1355U at full speed, with 50,000 items. When the laptop slows itself down, these can take about twice as long."
+          caption="Headless Chrome, 1440 × 860, Intel Core i7-1355U at full speed, with 50,000 items. When the laptop slows itself down, these can take about twice as long. Measured with version 0.8.0. In a side by side run, 1.0.0 was as fast as 0.9.0."
           head={['While', 'Usual', 'Slowest']}
           rows={[
             ['Scrolling, per frame', '16.6 ms', '28 ms'],
@@ -109,7 +122,7 @@ queue.push(id)`}</Code>
           ]}
         />
         <p>
-          Two goals are still missed. Sorting should never take more than 100 ms, and it just does. The first visit downloads 258 KB of
+          Two goals are still missed. Sorting should never take more than 100 ms, and it just does. The first visit downloads 267 KB of
           JavaScript instead of 200.
         </p>
       </section>
@@ -117,21 +130,36 @@ queue.push(id)`}</Code>
       <section>
         <h2>A place for every file</h2>
         <p>
-          The code had grown into a few long files. I split it by what you can use: the list, the board, the Gantt and the item panel each
-          have a folder. The rules about dates know nothing about the screen, so they are tested without a browser. Colours,
+          The code had grown into a few long files. I split it by what you can use: each view and the item panel have a
+          folder. The rules about dates know nothing about the screen, so they are tested without a browser. Colours,
           distances and timings are set in one file. <Source id="steadline" file="src/styles.css" />
         </p>
       </section>
 
       <section>
+        <h2>The views work without the app</h2>
+        <p>
+          Each view is also a package for other React apps, built from the same source. You give it your items, and it hands back every
+          change. To check that, a script installs each one in a separate project and uses it there.{' '}
+          <a href="https://shivamtrivedi95.github.io/steadline/docs/">Read the docs and try each view</a>
+        </p>
+        <p>
+          Building them showed what the app had hidden: menus were cut off at the edge of the view, and cards showed the
+          demo’s own numbering.
+        </p>
+      </section>
+
+      <section>
         <h2>What’s missing</h2>
-        <p>Phase 1 of 5 is done: the engine and the full list. The board and the Gantt work, but they are early versions.</p>
         <ul>
           <li>
             <b>Your plan stays in one browser.</b> A refresh keeps it, but clearing the browser’s data removes it, and undo starts again.
           </li>
           <li>
-            <b>No sub-items or custom fields,</b> and you can’t draw a new connection between two bars yet.
+            <b>No sub-items or custom fields,</b> and no gap in days between linked items.
+          </li>
+          <li>
+            <b>The packages aren’t on npm.</b> The docs explain how to make and install them yourself.
           </li>
           <li>
             <b>Not tried on real devices.</b> Touch, phones and folding screens are tested in Chrome’s emulator only.
