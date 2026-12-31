@@ -17,6 +17,7 @@ export const VERSIONS: Record<keyof typeof PROJECTS, { where: string; rows: Row[
   tideline: {
     where: 'The full list is in Tideline. Press the version number in the header, or open the menu on a phone.',
     rows: [
+      ['0.5.1', '31 Dec 2026', 'The first line asks you to scroll up, then tells you what happened.'],
       ['0.5.0', '24 Dec 2026', 'Something to read before the code arrives, sooner first rows, and less to download.'],
       ['0.4.0', '22 Dec 2026', 'Layouts from phone to 4K, a chart that glides, and new colours.'],
       ['0.3.0', '22 Dec 2026', 'Open your own logs, without uploading them.'],

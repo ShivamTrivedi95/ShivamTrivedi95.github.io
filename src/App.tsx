@@ -38,11 +38,11 @@ export function App() {
             <h2 className="sr-only" id="work">
               Work
             </h2>
-            <Product id="daymark" project={PROJECTS.daymark}>
-              <Calendar />
-            </Product>
             <Product id="tideline" project={PROJECTS.tideline}>
               <Stream />
+            </Product>
+            <Product id="daymark" project={PROJECTS.daymark}>
+              <Calendar />
             </Product>
             <Product id="fieldnotes" project={PROJECTS.fieldnotes}>
               <Redact />
@@ -79,6 +79,9 @@ function Product({ id, project, children }: { id: string; project: Project; chil
       <div className="about">
         <div>
           <p>{project.about}</p>
+          <p className="decision">
+            <b>What I decided.</b> {project.decision}
+          </p>
           <p className="actions" data-room>
             <a className="light button" data-lit href={project.live} target="_blank" rel="noreferrer">
               Open {project.name}
@@ -175,7 +178,11 @@ function WithAI() {
           </div>
         ))}
       </dl>
-      <p className="with-ai-end">AI still gets things past me sometimes. When it does, that’s my mistake to fix.</p>
+      <p className="with-ai-end">
+        AI still gets things past me. It wrote in a README that my app’s shortcuts and its help page came from one list, “so they can’t
+        disagree”. There were two lists. The app worked and the sentence sounded right, so I published it. When that happens, it’s my
+        mistake to fix. <a href={`${PROJECTS.fieldnotes.code}/commit/c9dff05`}>See the correction</a>
+      </p>
     </section>
   )
 }

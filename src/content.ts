@@ -6,28 +6,14 @@ export const LINKEDIN = 'https://www.linkedin.com/in/shivam-trivedi-83b21614b'
 const live = (name: string) => `https://shivamtrivedi95.github.io/${name}/`
 
 export const PROJECTS = {
-  daymark: {
-    // Each line reads on from the headline.
-    rest: 'Drag an event onto another and watch the day make room.',
-    name: 'Daymark',
-    line: 'A calendar that feels instant.',
-    about:
-      'Bring your calendar from Google, Outlook or Apple and take it out again. No account and no server. Everything stays in your browser.',
-    facts: [
-      'Repeating events keep their time when the clocks change',
-      'Every theme colour is generated, then checked for contrast',
-      '60 fps while scrolling a week of 300 events',
-    ],
-    live: live('daymark'),
-    story: './work/daymark/',
-    code: `${GITHUB}/daymark`,
-  },
   tideline: {
+    // Each line reads on from the headline.
     rest: 'Scroll up in the log and it holds still while you read.',
     name: 'Tideline',
     line: 'Ten thousand logs a second, and you can still read them.',
     about:
-      'A live log console, in English and Arabic. Scroll up and the list freezes on the rows you were reading, while the stream carries on behind it.',
+      'You spot an error in a live log, scroll up to read it, and new lines push it away. In Tideline the rows you were reading stay, while the stream carries on behind them. In English and Arabic.',
+    decision: 'When you scroll up, it copies the whole log. That costs about 35 MB, and nothing you’re reading can move or disappear.',
     facts: [
       'Holds 500,000 events in memory at 60 fps',
       'Parsing, filtering and sorting run in a worker',
@@ -37,12 +23,29 @@ export const PROJECTS = {
     story: './work/tideline/',
     code: `${GITHUB}/tideline`,
   },
+  daymark: {
+    rest: 'Drag an event onto another and watch the day make room.',
+    name: 'Daymark',
+    line: 'A calendar that feels instant.',
+    about:
+      'Many calendars cut overlapping meetings into slivers you can’t read. Daymark makes room for them. Bring your calendar from Google, Outlook or Apple and take it out again. No account and no server.',
+    decision: 'Events that start together share the width. A later one sits on top, pushed in a little, so you can still read the earlier title.',
+    facts: [
+      'Repeating events keep their time when the clocks change',
+      'Every theme colour is generated, then checked for contrast',
+      '60 fps while scrolling a week of 300 events',
+    ],
+    live: live('daymark'),
+    story: './work/daymark/',
+    code: `${GITHUB}/daymark`,
+  },
   fieldnotes: {
     rest: 'Tap a word you wouldn’t want to leak.',
     name: 'Fieldnotes',
     line: 'Share the lesson, not the secret.',
     about:
-      'A keyboard-first journal for the bugs you fix. It turns each one into a lesson you can post, and blacks out your private words before anything leaves the page.',
+      'The best lessons from a hard bug are often tangled up with names you can’t share. Fieldnotes is a journal that turns each bug into a lesson you can post, and checks it for your private words first.',
+    decision: 'A warning is easy to ignore. So while a private word is in your text, the normal copy button is gone.',
     facts: [
       'Works entirely from the keyboard',
       'Checked at 18 screen sizes, from 320 px to 4K',
@@ -57,7 +60,8 @@ export const PROJECTS = {
     name: 'Steadline',
     line: 'One plan, five views, and you keep your place.',
     about:
-      'A project plan as a list, board, Gantt chart, calendar and workload. Your filter, selection and undo stay with you in all five. Each view is also a package for other React apps.',
+      'You change the view in a planning tool, and have to find your item again. Steadline shows one plan as a list, board, Gantt chart, calendar and workload, and your filter, selection and undo stay with you. Each view is also a package for other React apps.',
+    decision: 'Only the item you’re on moves between views. With thirty items in the air, you couldn’t follow any of them.',
     facts: [
       'Says when the plan will really end, and what is holding it up',
       'Shows what a delay will move before you let go',

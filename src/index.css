@@ -361,6 +361,13 @@ button {
   max-width: 34em;
   color: var(--soft);
 }
+.about .decision {
+  max-width: 34em;
+  margin-block-start: 1em;
+}
+.about .decision b {
+  font-weight: 550;
+}
 .about .actions {
   margin-block-start: 24px;
 }
@@ -1045,6 +1052,7 @@ button {
   font-size: 1.0625rem;
 }
 .with-ai-end {
+  max-width: 44em;
   margin-block-start: 30px;
 }
 
@@ -1103,12 +1111,14 @@ button {
   font-weight: 550;
   color: var(--fg);
 }
+.with-ai-end a,
 .story p a:not(.light) {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--faint);
   text-underline-offset: 0.25em;
 }
+.with-ai-end a:hover,
 .story p a:not(.light):hover {
   text-decoration-color: currentColor;
 }

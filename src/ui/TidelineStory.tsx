@@ -141,6 +141,10 @@ export function TidelineStory() {
             ['The first log rows', '2.3 s', '1.9 s'],
           ]}
         />
+        <p>
+          The first line had a problem too. It said that nothing moves while you read, and offered three buttons. None of them was the
+          thing to try. Now it asks you to scroll up, and when you do, it tells you what happened.
+        </p>
       </section>
 
       <section>
